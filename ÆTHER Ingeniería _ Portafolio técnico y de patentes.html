@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/index%20(2).html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÆTHER Ingeniería | Portafolio técnico y de patentes</title>
+    <meta name="description" content="ÆTHER Universal Platform Solutions: seis solicitudes de patente ante la SIC, demostraciones de laboratorio y validación por hitos. Medellín, Colombia.">
+    <link rel="icon" href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/logo-aether.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./ÆTHER Ingeniería _ Portafolio técnico y de patentes_files/css2" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #050508;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text: #E6E6EC;
+            --muted: #9A9AAD;
+            --gold: #D4AF37;
+            --gold-dim: rgba(212, 175, 55, 0.18);
+            --line: rgba(255, 255, 255, 0.10);
+            --teal: #3BB8C4;
+            --green: #4CAF7A;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Rajdhani', 'Segoe UI', Arial, sans-serif;
+            font-size: 1.12rem;
+            line-height: 1.6;
+        }
+
+        a { color: var(--gold); }
+
+        .wrap { max-width: 1150px; margin: 0 auto; padding: 0 22px; }
+
+        /* Bilingüe: solo se muestra el idioma activo */
+        body.lang-es .en { display: none; }
+        body.lang-en .es { display: none; }
+
+        /* Barra superior */
+        .topbar {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(5, 5, 8, 0.92);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(6px);
+        }
+        .topbar .wrap {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 10px; padding-bottom: 10px; gap: 16px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand img { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; }
+        .brand span {
+            font-family: 'Orbitron', sans-serif; font-size: 0.9rem;
+            color: var(--gold); letter-spacing: 2px;
+        }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 1rem; }
+        nav a:hover { color: var(--gold); }
+        .lang-btn {
+            font-family: 'Orbitron', sans-serif; font-size: 0.75rem; font-weight: 700;
+            background: transparent; color: var(--gold);
+            border: 1px solid var(--gold); border-radius: 4px;
+            padding: 6px 10px; cursor: pointer; letter-spacing: 1px;
+        }
+        .lang-btn:hover { background: var(--gold); color: var(--bg); }
+
+        /* Portada */
+        .hero { text-align: center; padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
+        .hero img { width: 260px; max-width: 70%; margin-bottom: 18px; border-radius: 10px; box-shadow: 0 0 30px rgba(212, 175, 55, 0.15); }
+        .hero .kicker {
+            font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
+            color: var(--gold); letter-spacing: 3px; text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: 2.6rem; line-height: 1.15; margin: 10px auto 14px;
+            max-width: 860px; color: #FFFFFF; font-weight: 700;
+        }
+        .hero p { color: var(--muted); max-width: 760px; margin: 0 auto; font-size: 1.25rem; }
+
+        .kpis {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+            margin-top: 40px;
+        }
+        .kpi {
+            background: var(--bg-card); border: 1px solid var(--gold-dim);
+            border-radius: 8px; padding: 18px 12px;
+        }
+        .kpi b {
+            display: block; font-family: 'Orbitron', sans-serif;
+            font-size: 1.9rem; color: var(--gold);
+        }
+        .kpi span { color: var(--muted); font-size: 1rem; }
+
+        /* Secciones */
+        section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+        .sec-title {
+            font-family: 'Orbitron', sans-serif; color: var(--gold);
+            font-size: 1.35rem; letter-spacing: 2px; text-transform: uppercase;
+            margin: 0 0 8px;
+        }
+        .lead { color: var(--muted); max-width: 820px; margin: 0 0 30px; }
+
+        /* Verticales */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--line);
+            border-radius: 8px; padding: 24px;
+            transition: border-color 0.3s;
+        }
+        .card:hover { border-color: var(--gold-dim); }
+        .card .num {
+            font-family: 'Orbitron', sans-serif; color: var(--gold);
+            font-size: 0.85rem; letter-spacing: 2px;
+        }
+        .card h3 { color: #FFFFFF; font-size: 1.4rem; margin: 4px 0 10px; }
+        .card ul { margin: 0; padding-left: 18px; }
+        .card li { margin: 6px 0; }
+        .card li strong { color: var(--gold); font-weight: 600; }
+        .goal {
+            margin-top: 14px; padding: 8px 12px; border: 1px solid var(--gold-dim);
+            border-radius: 4px; font-size: 1rem; color: var(--text);
+        }
+
+        /* Tabla de patentes */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 1.02rem; min-width: 760px; }
+        th {
+            text-align: left; padding: 12px 10px; color: var(--bg); background: var(--gold);
+            font-weight: 700;
+        }
+        td { padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        td.id { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: var(--gold); white-space: nowrap; }
+        .tag {
+            display: inline-block; font-size: 0.85rem; padding: 1px 8px; border-radius: 10px;
+            border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+        }
+        .note { color: var(--muted); font-size: 0.95rem; margin-top: 14px; }
+
+        /* Niveles de validación */
+        .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .lvl { border-radius: 8px; padding: 22px; border: 1px solid var(--line); background: var(--bg-card); }
+        .lvl h3 { margin: 0 0 4px; font-size: 1.25rem; color: #FFFFFF; }
+        .lvl small { color: var(--muted); font-family: 'Orbitron', sans-serif; font-size: 0.75rem; letter-spacing: 1px; }
+        .lvl p { margin: 12px 0 0; }
+        .l1 { border-top: 3px solid var(--green); }
+        .l2 { border-top: 3px solid var(--teal); }
+        .l3 { border-top: 3px solid var(--gold); }
+
+        /* Herramientas */
+        .tool {
+            display: block; text-decoration: none; color: var(--text);
+            background: var(--bg-card); border: 1px solid var(--line);
+            border-radius: 8px; padding: 22px; transition: border-color 0.3s;
+        }
+        .tool:hover { border-color: var(--gold); }
+        .tool b { color: var(--gold); font-size: 1.25rem; display: block; margin-bottom: 6px; }
+        .tool .go { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--gold); letter-spacing: 1px; }
+
+        /* Contacto */
+        .contact { text-align: center; }
+        .btn {
+            display: inline-block; margin-top: 18px; padding: 12px 26px;
+            font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 700;
+            color: var(--bg); background: var(--gold); border-radius: 4px; text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .btn:hover { background: #FFFFFF; }
+
+        footer { text-align: center; padding: 30px 0 40px; color: var(--muted); font-size: 0.95rem; }
+
+        @media (max-width: 860px) {
+            .kpis { grid-template-columns: repeat(2, 1fr); }
+            .grid-2, .levels { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body class="lang-es">
+
+<!-- BARRA SUPERIOR -->
+<div class="topbar">
+    <div class="wrap">
+        <a class="brand" href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/index%20(2).html#inicio">
+            <img src="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/logo-aether.jpg" alt="ÆTHER">
+            <span>ÆTHER INGENIERÍA</span>
+        </a>
+        <nav>
+            <a href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/index%20(2).html#verticales"><span class="es">Verticales</span><span class="en">Verticals</span></a>
+            <a href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/index%20(2).html#patentes"><span class="es">Patentes</span><span class="en">Patents</span></a>
+            <a href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/index%20(2).html#demostraciones"><span class="es">Demostraciones</span><span class="en">Demonstrations</span></a>
+            <a href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/index%20(2).html#validacion"><span class="es">Validación</span><span class="en">Validation</span></a>
+            <a href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/index%20(2).html#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+        </nav>
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
+    </div>
+</div>
+
+<!-- PORTADA -->
+<header class="hero" id="inicio">
+    <div class="wrap">
+        <img src="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/logo-aether.jpg" alt="Logo ÆTHER Universal Platform Solutions">
+        <div class="kicker">ÆTHER Universal Platform Solutions · Medellín, Colombia</div>
+        <h1>
+            <span class="es">Ingeniería industrial patentada, validada paso a paso</span>
+            <span class="en">Patented industrial engineering, validated step by step</span>
+        </h1>
+        <p>
+            <span class="es">Compresión de gases, aprovechamiento de calor residual, agroindustria y materiales funcionales. Cada tecnología avanza con simulación, ensayos medidos y criterios de éxito definidos antes de probar.</span>
+            <span class="en">Gas compression, waste-heat recovery, agro-industry and functional materials. Every technology moves forward through simulation, measured tests and success criteria set before testing.</span>
+        </p>
+
+        <div class="kpis">
+            <div class="kpi"><b>6</b><span class="es">solicitudes de patente ante la SIC</span><span class="en">patent applications filed (Colombia)</span></div>
+            <div class="kpi"><b>4</b><span class="es">verticales industriales</span><span class="en">industrial verticals</span></div>
+            <div class="kpi"><b>2</b><span class="es">demostraciones en ejecución</span><span class="en">demonstrations under way</span></div>
+            <div class="kpi"><b>30+</b><span class="es">años en compresión e industria</span><span class="en">years in compression and industry</span></div>
+        </div>
+    </div>
+</header>
+
+<!-- VERTICALES -->
+<section id="verticales">
+    <div class="wrap">
+        <h2 class="sec-title"><span class="es">Verticales industriales</span><span class="en">Industrial verticals</span></h2>
+        <p class="lead">
+            <span class="es">Cuatro líneas de producto con mercado en Colombia y en el exterior. Las cifras de metas se reemplazarán por resultados medidos a medida que se completen los ensayos.</span>
+            <span class="en">Four product lines with markets in Colombia and abroad. Target figures will be replaced by measured results as tests are completed.</span>
+        </p>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="num">01</div>
+                <h3><span class="es">Compresión industrial de gases (RHF V9)</span><span class="en">Industrial gas compression (RHF V9)</span></h3>
+                <ul>
+                    <li><strong><span class="es">Innovación:</span><span class="en">Innovation:</span></strong> <span class="es">rotor anular flotante sin aceite para aire comprimido y gases especiales.</span><span class="en">oil-free floating annular rotor for compressed air and special gases.</span></li>
+                    <li><strong><span class="es">Impacto:</span><span class="en">Impact:</span></strong> <span class="es">busca reducir sellos dinámicos, desgaste y consumo específico kW ÷ (m³/min); a confirmar con CFD y banco.</span><span class="en">aims to reduce dynamic seals, wear and specific power kW ÷ (m³/min); to be confirmed by CFD and test bench.</span></li>
+                    <li><strong><span class="es">Mercado:</span><span class="en">Market:</span></strong> <span class="es">manufactura, minería, alimentos y farmacéutica.</span><span class="en">manufacturing, mining, food and pharma.</span></li>
+                </ul>
+                <div class="goal"><span class="es">Meta técnica: validación CFD + banco ISO 1217</span><span class="en">Technical goal: CFD validation + ISO 1217 bench</span></div>
+            </div>
+
+            <div class="card">
+                <div class="num">02</div>
+                <h3><span class="es">Conversión térmica directa (sin puente eléctrico)</span><span class="en">Direct thermal conversion (no electrical bridge)</span></h3>
+                <ul>
+                    <li><strong><span class="es">Innovación:</span><span class="en">Innovation:</span></strong> <span class="es">Thermo-Ducto, cascada térmica y refrigeración pasiva por eyector supersónico desde calor residual (60–1200 °C).</span><span class="en">Thermo-Duct, thermal cascade and passive supersonic-ejector cooling from waste heat (60–1200 °C).</span></li>
+                    <li><strong><span class="es">Impacto:</span><span class="en">Impact:</span></strong> <span class="es">frío para secado de aire, secado o agua tibia (50 °C) directamente del calor residual, sin pasar por electricidad.</span><span class="en">cooling for air drying, drying or warm water (50 °C) straight from waste heat, without converting to electricity.</span></li>
+                    <li><strong><span class="es">Mercado:</span><span class="en">Market:</span></strong> <span class="es">calderas, hornos, plásticos, textiles y secado de aire comprimido.</span><span class="en">boilers, kilns, plastics, textiles and compressed-air drying.</span></li>
+                </ul>
+                <div class="goal"><span class="es">Meta técnica: COP térmico y retorno medidos en banco P0</span><span class="en">Technical goal: thermal COP and payback measured on P0 bench</span></div>
+            </div>
+
+            <div class="card">
+                <div class="num">03</div>
+                <h3><span class="es">Agroindustria limpia de granos y semillas</span><span class="en">Clean agro-processing of grains and seeds</span></h3>
+                <ul>
+                    <li><strong><span class="es">Innovación:</span><span class="en">Innovation:</span></strong> <span class="es">descascarado y beneficiado aero-acústico (ÆTHER-HULLER / ÆTHER-PULP) sin fricción destructiva.</span><span class="en">aero-acoustic hulling and processing (ÆTHER-HULLER / ÆTHER-PULP) without destructive friction.</span></li>
+                    <li><strong><span class="es">Impacto:</span><span class="en">Impact:</span></strong> <span class="es">busca reducir grano partido, desgaste mecánico, consumo eléctrico y uso de agua.</span><span class="en">aims to reduce broken grain, mechanical wear, power use and water use.</span></li>
+                    <li><strong><span class="es">Mercado:</span><span class="en">Market:</span></strong> <span class="es">café, cereales y semillas en Colombia, Latinoamérica y países exportadores.</span><span class="en">coffee, cereals and seeds in Colombia, Latin America and exporting countries.</span></li>
+                </ul>
+                <div class="goal"><span class="es">Meta técnica: ensayo comparativo A/B de calidad de grano</span><span class="en">Technical goal: A/B grain-quality comparison test</span></div>
+            </div>
+
+            <div class="card">
+                <div class="num">04</div>
+                <h3><span class="es">Materiales funcionales y recubrimientos térmicos</span><span class="en">Functional materials and thermal coatings</span></h3>
+                <ul>
+                    <li><strong><span class="es">Innovación:</span><span class="en">Innovation:</span></strong> <span class="es">Matriz PME Autosensor (mortero y epoxi piezorresistivo) y recubrimiento THERMO-RAY v4 para hornos.</span><span class="en">PME self-sensing matrix (piezoresistive mortar and epoxy) and THERMO-RAY v4 oven coating.</span></li>
+                    <li><strong><span class="es">Impacto:</span><span class="en">Impact:</span></strong> <span class="es">estructuras y tuberías que miden su propia deformación; meta de hornos de curado ≥ 15 % más rápidos sin cráteres (simulado: ~20 %).</span><span class="en">structures and pipes that measure their own strain; target of curing ovens ≥ 15 % faster with no craters (simulated: ~20 %).</span></li>
+                    <li><strong><span class="es">Mercado:</span><span class="en">Market:</span></strong> <span class="es">infraestructura, recipientes a presión, tuberías y plantas de pintura en polvo.</span><span class="en">infrastructure, pressure vessels, pipelines and powder-coating plants.</span></li>
+                </ul>
+                <div class="goal"><span class="es">Meta técnica: ASTM D3359, medición de 4 puntas y 150 bar</span><span class="en">Technical goal: ASTM D3359, 4-probe measurement and 150 bar</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PATENTES -->
+<section id="patentes">
+    <div class="wrap">
+        <h2 class="sec-title"><span class="es">Solicitudes de patente</span><span class="en">Patent applications</span></h2>
+        <p class="lead">
+            <span class="es">Seis solicitudes de patente de invención nacional ante la Superintendencia de Industria y Comercio (SIC) de Colombia. Titular: William Herrera Amelines.</span>
+            <span class="en">Six national invention patent applications before Colombia's Superintendence of Industry and Commerce (SIC). Applicant: William Herrera Amelines.</span>
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th><span class="es">Solicitud</span><span class="en">Application</span></th>
+                        <th><span class="es">Radicación</span><span class="en">Filed</span></th>
+                        <th><span class="es">Tecnología</span><span class="en">Technology</span></th>
+                        <th><span class="es">Estado</span><span class="en">Status</span></th>
+                        <th><span class="es">Siguiente hito</span><span class="en">Next milestone</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="id">NC2026/0005945</td>
+                        <td><span class="es">30 abr 2026</span><span class="en">30 Apr 2026</span></td>
+                        <td><span class="es">Composición de dopaje para materiales compuestos multifuncionales (Matriz PME)</span><span class="en">Doping composition for multifunctional composite materials (PME Matrix)</span></td>
+                        <td><span class="tag"><span class="es">Examen formal</span><span class="en">Formal exam</span></span></td>
+                        <td><span class="es">Autosensado en 4 puntas y parche sobre tubo a 150 bar</span><span class="en">4-probe self-sensing and pipe patch at 150 bar</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NC2026/0016653</td>
+                        <td><span class="es">19 nov 2026</span><span class="en">19 Nov 2026</span></td>
+                        <td><span class="es">Compresor rotativo RHF V9: rotor anular flotante y engrane interno helicoidal</span><span class="en">RHF V9 rotary compressor: floating annular rotor and internal helical gearing</span></td>
+                        <td><span class="tag"><span class="es">Radicada</span><span class="en">Filed</span></span></td>
+                        <td><span class="es">CFD y rotodinámica; banco ISO 1217</span><span class="en">CFD and rotordynamics; ISO 1217 bench</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NC2026/0017119</td>
+                        <td><span class="es">27 nov 2026</span><span class="en">27 Nov 2026</span></td>
+                        <td><span class="es">Refrigeración térmica pasiva accionada por calor residual con eyección supersónica</span><span class="en">Passive thermal refrigeration driven by waste heat with supersonic ejection</span></td>
+                        <td><span class="tag"><span class="es">Radicada</span><span class="en">Filed</span></span></td>
+                        <td><span class="es">Modelo del eyector y banco con calor residual de compresor</span><span class="en">Ejector model and bench using compressor waste heat</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NC2026/0004119</td>
+                        <td><span class="es">30 mar 2026</span><span class="en">30 Mar 2026</span></td>
+                        <td><span class="es">Descascarado aero-acústico de drupas, granos y semillas (ÆTHER-HULLER)</span><span class="en">Aero-acoustic hulling of drupes, grains and seeds (ÆTHER-HULLER)</span></td>
+                        <td><span class="tag"><span class="es">Examen formal</span><span class="en">Formal exam</span></span></td>
+                        <td><span class="es">Banco A/B: grano partido y capacidad</span><span class="en">A/B bench: broken grain and capacity</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NC2026/0004112</td>
+                        <td><span class="es">30 mar 2026</span><span class="en">30 Mar 2026</span></td>
+                        <td><span class="es">Separación acústica e hidrodinámica para despulpado (ÆTHER-PULP)</span><span class="en">Acoustic and hydrodynamic separation for pulping (ÆTHER-PULP)</span></td>
+                        <td><span class="tag"><span class="es">Examen formal</span><span class="en">Formal exam</span></span></td>
+                        <td><span class="es">Prototipo piloto y ensayo de eficiencia</span><span class="en">Pilot prototype and efficiency test</span></td>
+                    </tr>
+                    <tr>
+                        <td class="id">NC2026/0005948</td>
+                        <td><span class="es">30 abr 2026</span><span class="en">30 Apr 2026</span></td>
+                        <td><span class="es">Instrumento de metrología de estado sólido y diagnóstico energético</span><span class="en">Solid-state metrology and energy-diagnostics instrument</span></td>
+                        <td><span class="tag"><span class="es">Examen formal</span><span class="en">Formal exam</span></span></td>
+                        <td><span class="es">Calibración contra instrumentos de referencia</span><span class="en">Calibration against reference instruments</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">
+            <span class="es">Una solicitud de patente no es una patente concedida. Fechas y estados según la consulta pública de la SIC, noviembre de 2026.</span>
+            <span class="en">A patent application is not a granted patent. Dates and status per SIC public records, November 2026.</span>
+        </p>
+    </div>
+</section>
+
+<!-- DEMOSTRACIONES -->
+<section id="demostraciones">
+    <div class="wrap">
+        <h2 class="sec-title"><span class="es">Demostraciones en ejecución</span><span class="en">Demonstrations under way</span></h2>
+        <p class="lead">
+            <span class="es">Dos productos elegidos por tener física establecida, demostración de bajo costo y mercado en Colombia y en el exterior.</span>
+            <span class="en">Two products chosen for established physics, low-cost demonstration and markets in Colombia and abroad.</span>
+        </p>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="num">NC2026/0005945</div>
+                <h3>PME Autosensor</h3>
+                <p>
+                    <span class="es">Mortero o epoxi con red de carbono cuya resistencia eléctrica cambia con la carga. Para monitoreo estructural de concreto y parches sensores en recipientes a presión.</span>
+                    <span class="en">Mortar or epoxy with a carbon network whose electrical resistance changes with load. For structural health monitoring of concrete and sensor patches on pressure vessels.</span>
+                </p>
+                <ul>
+                    <li><span class="es">6 formulaciones de mortero y 6 de epoxi, medición de 4 puntas</span><span class="en">6 mortar and 6 epoxy formulations, 4-probe measurement</span></li>
+                    <li><span class="es">Parche sobre tubo de acero de 2" probado de 0 a 150 bar con agua</span><span class="en">Patch on a 2" steel pipe tested from 0 to 150 bar with water</span></li>
+                    <li><span class="es">Criterios: factor de galga ≥ 20 en mortero, R² ≥ 0,95, repetibilidad ≤ ±10 %</span><span class="en">Criteria: gauge factor ≥ 20 in mortar, R² ≥ 0.95, repeatability ≤ ±10 %</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="num">THERMO-RAY v4</div>
+                <h3><span class="es">Recubrimiento de alta emisividad para hornos</span><span class="en">High-emissivity oven coating</span></h3>
+                <p>
+                    <span class="es">Recubrimiento inorgánico sin silicona (silicato, espinela negra y SiC) que aumenta la radiación de las paredes del horno hacia las piezas.</span>
+                    <span class="en">Silicone-free inorganic coating (silicate, black spinel and SiC) that increases radiation from oven walls to the parts.</span>
+                </p>
+                <ul>
+                    <li><span class="es">Prueba de cráteres en planta de pintura en polvo</span><span class="en">Crater test in a powder-coating plant</span></li>
+                    <li><span class="es">Emisividad por termografía a 150 y 200 °C, y 50 ciclos térmicos</span><span class="en">Emissivity by thermography at 150 and 200 °C, and 50 thermal cycles</span></li>
+                    <li><span class="es">Metas: cero cráteres, ε ≥ 0,88, calentamiento ≥ 15 % más rápido</span><span class="en">Targets: zero craters, ε ≥ 0.88, ≥ 15 % faster heat-up</span></li>
+                </ul>
+            </div>
+        </div>
+        <p class="note">
+            <span class="es">Las cifras de las tarjetas son metas y criterios de prueba, no resultados. Los resultados medidos se publicarán aquí con sus datos.</span>
+            <span class="en">Figures on these cards are targets and test criteria, not results. Measured results will be published here with their data.</span>
+        </p>
+    </div>
+</section>
+
+<!-- VALIDACIÓN -->
+<section id="validacion">
+    <div class="wrap">
+        <h2 class="sec-title"><span class="es">Cómo validamos</span><span class="en">How we validate</span></h2>
+        <p class="lead">
+            <span class="es">La inversión se concentra donde la física está establecida, y cada avance se mide con instrumentos calibrados.</span>
+            <span class="en">Investment focuses where the physics is established, and every step is measured with calibrated instruments.</span>
+        </p>
+
+        <div class="levels">
+            <div class="lvl l1">
+                <h3><span class="es">Nivel 1 · Validación temprana</span><span class="en">Level 1 · Early validation</span></h3>
+                <small><span class="es">0–12 MESES · TRL 3 → 6</span><span class="en">0–12 MONTHS · TRL 3 → 6</span></small>
+                <p><span class="es">PME Autosensor y THERMO-RAY v4; después, refrigeración pasiva por eyector.</span><span class="en">PME Self-Sensing and THERMO-RAY v4; then passive ejector cooling.</span></p>
+            </div>
+            <div class="lvl l2">
+                <h3><span class="es">Nivel 2 · Maquinaria y CFD</span><span class="en">Level 2 · Machinery and CFD</span></h3>
+                <small><span class="es">6–18 MESES · TRL 3 → 6</span><span class="en">6–18 MONTHS · TRL 3 → 6</span></small>
+                <p><span class="es">Compresor RHF V9 y equipos aero-acústicos, con simulación y bancos normalizados.</span><span class="en">RHF V9 compressor and aero-acoustic equipment, with simulation and standard test benches.</span></p>
+            </div>
+            <div class="lvl l3">
+                <h3><span class="es">Nivel 3 · Exploratorio</span><span class="en">Level 3 · Exploratory</span></h3>
+                <small><span class="es">LARGO PLAZO · TRL 1 → 3</span><span class="en">LONG TERM · TRL 1 → 3</span></small>
+                <p><span class="es">Propiedades avanzadas de materiales e instrumentación, solo con medición independiente.</span><span class="en">Advanced material properties and instrumentation, only with independent measurement.</span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section id="herramientas">
+    <div class="wrap">
+        <h2 class="sec-title"><span class="es">Herramientas de cálculo</span><span class="en">Engineering tools</span></h2>
+        <p class="lead">
+            <span class="es">Herramientas propias con las que se diseñan los ensayos. Se abren en el navegador.</span>
+            <span class="en">In-house tools used to design the tests. They open in the browser.</span>
+        </p>
+        <div class="grid-2">
+            <a class="tool" href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/simulador-horno.html" target="_blank" rel="noopener">
+                <b><span class="es">Simulador de horno de curado</span><span class="en">Curing-oven simulator</span></b>
+                <span class="es">Tiempo de calentamiento de la pieza según la emisividad de la pared y el panel THERMO-RAY.</span>
+                <span class="en">Part heat-up time as a function of wall emissivity and the THERMO-RAY panel (Spanish interface).</span>
+                <div class="go"><span class="es">ABRIR →</span><span class="en">OPEN →</span></div>
+            </a>
+            <a class="tool" href="file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/analizador-autosensor.html" target="_blank" rel="noopener">
+                <b><span class="es">Analizador autosensor</span><span class="en">Self-sensing analyzer</span></b>
+                <span class="es">Factor de galga, linealidad, repetibilidad e histéresis a partir de los datos medidos.</span>
+                <span class="en">Gauge factor, linearity, repeatability and hysteresis from measured data (Spanish interface).</span>
+                <div class="go"><span class="es">ABRIR →</span><span class="en">OPEN →</span></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+    <div class="wrap">
+        <h2 class="sec-title"><span class="es">Contacto</span><span class="en">Contact</span></h2>
+        <p>
+            <strong style="color:#FFFFFF">William Herrera Amelines (W.H. Amelines)</strong><br>
+            <span class="es">Fundador y CTO · ÆTHER Universal Platform Solutions</span>
+            <span class="en">Founder and CTO · ÆTHER Universal Platform Solutions</span><br>
+            <span class="es">Más de tres décadas en compresión industrial de aire, maquinaria agroindustrial y montaje de plantas de proceso.</span>
+            <span class="en">Over three decades in industrial air compression, agro-industrial machinery and process-plant installation.</span><br>
+            Medellín, Antioquia, Colombia · +57 315 505 9673
+        </p>
+        <a class="btn" href="mailto:aether.universalsolutions@gmail.com">aether.universalsolutions@gmail.com</a>
+    </div>
+</section>
+
+<footer>
+    © 2026 William Herrera Amelines · ÆTHER Universal Platform Solutions
+</footer>
+
+<script>
+    // Cambio de idioma ES / EN
+    (function () {
+        var btn = document.getElementById('langBtn');
+        function setLang(lang) {
+            document.body.className = 'lang-' + lang;
+            document.documentElement.lang = lang;
+            btn.textContent = lang === 'es' ? 'EN' : 'ES';
+            try { localStorage.setItem('aether-lang', lang); } catch (e) {}
+        }
+        var saved = null;
+        try { saved = localStorage.getItem('aether-lang'); } catch (e) {}
+        if (saved === 'en' || saved === 'es') setLang(saved);
+        btn.addEventListener('click', function () {
+            setLang(document.body.classList.contains('lang-es') ? 'en' : 'es');
+        });
+    })();
+</script>
+
+
+
+</body></html>

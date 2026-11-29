@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)file:///C:/Users/LUZ%20ADRIANA%20ACEVEDO/Downloads/simulador-horno.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de horno de curado — THERMO-RAY ÆTHER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./Simulador de horno de curado — THERMO-RAY ÆTHER_files/css2" rel="stylesheet">
+<style>
+:root{--ox:#0b1f4b;--mg:#e0115f;--bg:#f6f4ef;--card:#fff;--ink:#1a1f2e;--mut:#5b6275;--ln:#d9d5cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Red Hat Text",system-ui,sans-serif;font-size:15px;line-height:1.5}
+header{background:var(--ox);color:#fff;padding:28px 32px 22px}
+header h1{font-family:"Red Hat Display";font-weight:900;margin:0;font-size:28px}
+header h1 span{color:var(--mg)}
+header p{margin:6px 0 0;color:#c9d2e8;max-width:900px}
+main{max-width:1240px;margin:0 auto;padding:22px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px}
+h2{font-family:"Red Hat Display";font-weight:700;font-size:18px;margin:0 0 12px;color:var(--ox)}
+h3{font-family:"Red Hat Display";font-weight:700;font-size:14px;margin:16px 0 8px;color:var(--mg);text-transform:uppercase;letter-spacing:.06em}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 2px}
+.row{display:flex;align-items:center;gap:8px}
+.row input[type=range]{flex:1;accent-color:var(--mg)}
+.val{font-family:"Red Hat Mono";font-size:13px;min-width:78px;text-align:right;color:var(--ox);font-weight:600}
+select{width:100%;padding:7px;border:1px solid var(--ln);border-radius:6px;font:inherit;background:#fff}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:6px 0 0}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-family:"Red Hat Display";color:var(--ox);font-size:12.5px}
+td.num{font-family:"Red Hat Mono"}
+tr.sel td{background:#fde7ef;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--ox);color:#fff;border-radius:10px;padding:14px}
+.kpi b{display:block;font-family:"Red Hat Display";font-size:26px;font-weight:900}
+.kpi b.m{color:#ff6fa3}
+.kpi small{color:#c9d2e8;font-size:12px}
+.note{font-size:13px;color:var(--mut)}
+.stack{display:grid;gap:20px}
+ul{padding-left:18px;margin:6px 0}
+li{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Horno de curado + panel <span>THERMO-RAY</span> · simulador</h1>
+<p>Calcula cuánto tarda una pieza en llegar a la temperatura de curado según el tipo de pared interior del horno. Muestra cuánto se puede subir la velocidad de línea o bajar la temperatura del aire con un recubrimiento de alta emisividad.</p>
+</header>
+<main>
+<div class="grid">
+<aside class="card">
+<h2>Entradas</h2>
+<h3>Horno</h3>
+<div id="g_oven"><div><label>Temperatura del aire del horno</label><div class="row"><input type="range" min="140" max="260" step="1"><span class="val">200 °C</span></div></div><div><label>Convección (circulación de aire)</label><div class="row"><input type="range" min="5" max="40" step="1"><span class="val">15 W/m²K</span></div></div><div><label>Fracción que la pieza ve de superficie radiante</label><div class="row"><input type="range" min="0.1" max="0.95" step="0.05"><span class="val">0.60 </span></div></div></div>
+<label>Pared actual (referencia)</label>
+<select id="base"><option value="alu">Acero aluminizado (ε 0,15)</option><option value="gal">Galvanizado (ε 0,25)</option><option value="inox">Inoxidable oxidado por uso (ε 0,40)</option><option value="oxi">Acero oxidado (ε 0,70)</option><option value="pint">Pintado común de alta temperatura (ε 0,85)</option><option value="tr">THERMO-RAY v4 (ε 0,92)</option></select>
+<label>Pared mejorada</label>
+<select id="impr"><option value="alu">Acero aluminizado (ε 0,15)</option><option value="gal">Galvanizado (ε 0,25)</option><option value="inox">Inoxidable oxidado por uso (ε 0,40)</option><option value="oxi">Acero oxidado (ε 0,70)</option><option value="pint">Pintado común de alta temperatura (ε 0,85)</option><option value="tr">THERMO-RAY v4 (ε 0,92)</option></select>
+<h3>Pieza y pintura</h3>
+<div id="g_part"><div><label>Espesor de la pieza (acero)</label><div class="row"><input type="range" min="0.5" max="8" step="0.1"><span class="val">2.0 mm</span></div></div><div><label>Temperatura de curado (metal)</label><div class="row"><input type="range" min="140" max="220" step="1"><span class="val">180 °C</span></div></div><div><label>Tiempo de sostenimiento a curado</label><div class="row"><input type="range" min="3" max="25" step="1"><span class="val">10 min</span></div></div><div><label>Emisividad de la pieza con polvo</label><div class="row"><input type="range" min="0.3" max="0.95" step="0.01"><span class="val">0.90 </span></div></div><div><label>Temperatura de entrada de la pieza</label><div class="row"><input type="range" min="15" max="60" step="1"><span class="val">25 °C</span></div></div></div>
+<p class="note">La pieza se modela como una lámina de acero calentada por las dos caras: convección del aire más radiación desde la pared o el panel. El panel se calienta con el aire, por eso su temperatura queda un poco por debajo de la del aire.</p>
+</aside>
+<section class="stack">
+<div class="kpis" id="kpis"><div class="kpi"><small>Calentamiento hasta 180 °C</small><b>8.6 → 6.9</b><small>minutos · −19 %</small></div>
+  <div class="kpi"><small>Velocidad de línea posible</small><b class="m">+10 %</b><small>mismo horno, mismo curado</small></div>
+  <div class="kpi"><small>Tiempo total en horno</small><b>−9 %</b><small>18.6 → 16.9 min</small></div>
+  <div class="kpi"><small>O bajar el aire a</small><b>191 °C</b><small>−9 °C con el mismo tiempo</small></div></div>
+<div class="card">
+<h2>Temperatura de la pieza dentro del horno</h2>
+<svg id="ch" class="chart" viewBox="0 0 820 330"><line x1="52" x2="804" y1="290" y2="290" stroke="#e6e2d9"></line><text x="44" y="294" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">0</text><line x1="52" x2="804" y1="264.9090909090909" y2="264.9090909090909" stroke="#e6e2d9"></line><text x="44" y="268.9090909090909" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">20</text><line x1="52" x2="804" y1="239.8181818181818" y2="239.8181818181818" stroke="#e6e2d9"></line><text x="44" y="243.8181818181818" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">40</text><line x1="52" x2="804" y1="214.72727272727272" y2="214.72727272727272" stroke="#e6e2d9"></line><text x="44" y="218.72727272727272" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">60</text><line x1="52" x2="804" y1="189.63636363636363" y2="189.63636363636363" stroke="#e6e2d9"></line><text x="44" y="193.63636363636363" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">80</text><line x1="52" x2="804" y1="164.54545454545453" y2="164.54545454545453" stroke="#e6e2d9"></line><text x="44" y="168.54545454545453" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">100</text><line x1="52" x2="804" y1="139.45454545454547" y2="139.45454545454547" stroke="#e6e2d9"></line><text x="44" y="143.45454545454547" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">120</text><line x1="52" x2="804" y1="114.36363636363636" y2="114.36363636363636" stroke="#e6e2d9"></line><text x="44" y="118.36363636363636" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">140</text><line x1="52" x2="804" y1="89.27272727272727" y2="89.27272727272727" stroke="#e6e2d9"></line><text x="44" y="93.27272727272727" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">160</text><line x1="52" x2="804" y1="64.18181818181816" y2="64.18181818181816" stroke="#e6e2d9"></line><text x="44" y="68.18181818181816" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">180</text><line x1="52" x2="804" y1="39.0909090909091" y2="39.0909090909091" stroke="#e6e2d9"></line><text x="44" y="43.0909090909091" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">200</text><line x1="52" x2="804" y1="14" y2="14" stroke="#e6e2d9"></line><text x="44" y="18" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">220</text><text x="52" y="308" text-anchor="middle" font-size="12" fill="#5b6275" font-family="Red Hat Mono">0</text><text x="202.4" y="308" text-anchor="middle" font-size="12" fill="#5b6275" font-family="Red Hat Mono">5</text><text x="352.8" y="308" text-anchor="middle" font-size="12" fill="#5b6275" font-family="Red Hat Mono">10</text><text x="503.2" y="308" text-anchor="middle" font-size="12" fill="#5b6275" font-family="Red Hat Mono">15</text><text x="653.6" y="308" text-anchor="middle" font-size="12" fill="#5b6275" font-family="Red Hat Mono">20</text><text x="804" y="308" text-anchor="middle" font-size="12" fill="#5b6275" font-family="Red Hat Mono">25</text><text x="52" y="326" font-size="12" fill="#5b6275">minutos en el horno</text><text x="14" y="22" font-size="12" fill="#5b6275" transform="rotate(-90 14 22)" text-anchor="end">°C</text><line x1="52" x2="804" y1="39.0909090909091" y2="39.0909090909091" stroke="#0b1f4b" stroke-dasharray="6 5"></line><text x="800" y="34.0909090909091" text-anchor="end" font-size="12" fill="#0b1f4b">aire 200 °C</text><line x1="52" x2="804" y1="64.18181818181816" y2="64.18181818181816" stroke="#2a9d8f" stroke-dasharray="3 4"></line><text x="800" y="79.18181818181816" text-anchor="end" font-size="12" fill="#2a9d8f">curado 180 °C</text><polyline points="62.0,241.3 72.1,225.3 82.1,210.5 92.1,196.8 102.1,184.2 112.2,172.6 122.2,161.9 132.2,152.0 142.2,142.9 152.3,134.5 162.3,126.8 172.3,119.7 182.3,113.2 192.4,107.2 202.4,101.6 212.4,96.5 222.5,91.8 232.5,87.5 242.5,83.6 252.5,79.9 262.6,76.6 272.6,73.5 282.6,70.7 292.6,68.1 302.7,65.7 312.7,63.5 322.7,61.5 332.7,59.7 342.8,58.0 352.8,56.4 362.8,55.0 372.9,53.7 382.9,52.5 392.9,51.4 402.9,50.4 413.0,49.4 423.0,48.6 433.0,47.8 443.0,47.1 453.1,46.4 463.1,45.8 473.1,45.3 483.1,44.8 493.2,44.3 503.2,43.9 513.2,43.5 523.3,43.1 533.3,42.8 543.3,42.5 553.3,42.2 563.4,41.9 573.4,41.7 583.4,41.5 593.4,41.3 603.5,41.1 613.5,40.9 623.5,40.8 633.5,40.6 643.6,40.5 653.6,40.4 663.6,40.3 673.7,40.2 683.7,40.1 693.7,40.0" fill="none" stroke="#8a8f9c" stroke-width="2.8"></polyline><line x1="309.68533333333335" x2="309.68533333333335" y1="64.18181818181816" y2="290" stroke="#8a8f9c" stroke-dasharray="2 3"></line><text x="313.68533333333335" y="284" font-size="12" fill="#8a8f9c" font-family="Red Hat Mono">8.6 min</text><polyline points="62.0,238.1 72.1,219.4 82.1,202.2 92.1,186.5 102.1,172.2 112.2,159.2 122.2,147.4 132.2,136.7 142.2,127.0 152.3,118.2 162.3,110.3 172.3,103.1 182.3,96.6 192.4,90.7 202.4,85.5 212.4,80.7 222.5,76.4 232.5,72.6 242.5,69.1 252.5,66.0 262.6,63.2 272.6,60.7 282.6,58.5 292.6,56.5 302.7,54.7 312.7,53.0 322.7,51.6 332.7,50.3 342.8,49.1 352.8,48.1 362.8,47.1 372.9,46.3 382.9,45.5 392.9,44.9 402.9,44.3 413.0,43.7 423.0,43.2 433.0,42.8 443.0,42.4 453.1,42.1 463.1,41.7 473.1,41.5 483.1,41.2 493.2,41.0 503.2,40.8 513.2,40.6 523.3,40.5 533.3,40.3 543.3,40.2 553.3,40.1 563.4,40.0 573.4,39.9 583.4,39.8 593.4,39.7 603.5,39.7 613.5,39.6 623.5,39.5 633.5,39.5 643.6,39.5" fill="none" stroke="#e0115f" stroke-width="2.8"></polyline><line x1="259.552" x2="259.552" y1="64.18181818181816" y2="290" stroke="#e0115f" stroke-dasharray="2 3"></line><text x="263.552" y="284" font-size="12" fill="#e0115f" font-family="Red Hat Mono">6.9 min</text></svg>
+<div class="legend" id="lg"><span><i style="background:#8a8f9c"></i>Acero aluminizado (ε 0,15)</span><span><i style="background:#e0115f"></i>THERMO-RAY v4 (ε 0,92)</span></div>
+</div>
+<div class="card">
+<h2>Comparación por tipo de pared</h2>
+<table id="tbl"><tbody><tr><th>Pared</th><th>ε</th><th>Calentamiento (min)</th><th>Total (min)</th><th>vs referencia</th><th>Aire equivalente (°C)</th></tr><tr class=""><td>Acero aluminizado (ε 0,15)</td><td class="num">0.15</td><td class="num">8.6</td><td class="num">18.6</td><td class="num">0 %</td><td class="num">200</td></tr><tr class=""><td>Galvanizado (ε 0,25)</td><td class="num">0.25</td><td class="num">8.2</td><td class="num">18.2</td><td class="num">-2 %</td><td class="num">198</td></tr><tr class=""><td>Inoxidable oxidado por uso (ε 0,40)</td><td class="num">0.40</td><td class="num">7.7</td><td class="num">17.7</td><td class="num">-4 %</td><td class="num">195</td></tr><tr class=""><td>Acero oxidado (ε 0,70)</td><td class="num">0.70</td><td class="num">7.2</td><td class="num">17.2</td><td class="num">-8 %</td><td class="num">193</td></tr><tr class=""><td>Pintado común de alta temperatura (ε 0,85)</td><td class="num">0.85</td><td class="num">7.0</td><td class="num">17.0</td><td class="num">-9 %</td><td class="num">192</td></tr><tr class="sel"><td>THERMO-RAY v4 (ε 0,92)</td><td class="num">0.92</td><td class="num">6.9</td><td class="num">16.9</td><td class="num">-9 %</td><td class="num">191</td></tr></tbody></table>
+<p class="note">Tiempo total en horno = calentamiento hasta la temperatura de curado + tiempo de sostenimiento. "Aire equivalente" = temperatura del aire con la que esa pared da el mismo tiempo total que la referencia; bajarla reduce las pérdidas por paredes y extracción.</p>
+</div>
+<div class="card">
+<h2>Cómo leer esto</h2>
+<ul>
+<li><b>Dónde gana:</b> sobre metal desnudo (aluminizado, galvanizado, inoxidable), con emisividad de 0,1–0,3. Una pared ya pintada (ε ≈ 0,85) casi no mejora.</li>
+<li><b>Fracción vista:</b> qué parte del "cielo" de la pieza ocupan las superficies radiantes. Paneles en las dos paredes laterales de un túnel dan típicamente 0,4–0,7.</li>
+<li><b>Lo que el modelo no incluye:</b> piezas que se tapan entre sí, el gancho y la cadena del transportador, pérdidas por las bocas del horno y el cambio de emisividad de la pieza mientras el polvo se funde.</li>
+<li><b>Validación:</b> la prueba 2d del plan de pruebas (pieza patrón con termocupla, con y sin panel) da el número real para el cliente.</li>
+</ul>
+</div>
+</section>
+</div>
+</main>
+<script>
+const SIG=5.670e-8;
+const WALLS=[
+ {k:"alu",n:"Acero aluminizado (ε 0,15)",e:0.15},
+ {k:"gal",n:"Galvanizado (ε 0,25)",e:0.25},
+ {k:"inox",n:"Inoxidable oxidado por uso (ε 0,40)",e:0.40},
+ {k:"oxi",n:"Acero oxidado (ε 0,70)",e:0.70},
+ {k:"pint",n:"Pintado común de alta temperatura (ε 0,85)",e:0.85},
+ {k:"tr",n:"THERMO-RAY v4 (ε 0,92)",e:0.92}
+];
+const P={tair:200,F:0.6,h:15,tcure:180,hold:10,thk:2,ep:0.9,t0:25,base:"alu",impr:"tr"};
+function slider(parent,key,label,min,max,step,unit,fmt){
+ const d=document.createElement("div");
+ d.innerHTML=`<label>${label}</label><div class="row"><input type="range" min="${min}" max="${max}" step="${step}"><span class="val"></span></div>`;
+ parent.appendChild(d);
+ const inp=d.querySelector("input");inp.value=P[key];
+ const show=()=>{d.querySelector(".val").textContent=(fmt?fmt(+inp.value):+inp.value)+" "+unit};
+ show();inp.addEventListener("input",()=>{P[key]=+inp.value;show();run()});
+}
+function build(){
+ const o=document.getElementById("g_oven");
+ slider(o,"tair","Temperatura del aire del horno",140,260,1,"°C");
+ slider(o,"h","Convección (circulación de aire)",5,40,1,"W/m²K");
+ slider(o,"F","Fracción que la pieza ve de superficie radiante",0.1,0.95,0.05,"",v=>v.toFixed(2));
+ const p=document.getElementById("g_part");
+ slider(p,"thk","Espesor de la pieza (acero)",0.5,8,0.1,"mm",v=>v.toFixed(1));
+ slider(p,"tcure","Temperatura de curado (metal)",140,220,1,"°C");
+ slider(p,"hold","Tiempo de sostenimiento a curado",3,25,1,"min");
+ slider(p,"ep","Emisividad de la pieza con polvo",0.3,0.95,0.01,"",v=>v.toFixed(2));
+ slider(p,"t0","Temperatura de entrada de la pieza",15,60,1,"°C");
+ for(const id of ["base","impr"]){
+  const s=document.getElementById(id);
+  WALLS.forEach(w=>{const op=document.createElement("option");op.value=w.k;op.textContent=w.n;s.appendChild(op)});
+  s.value=P[id];s.onchange=()=>{P[id]=s.value;run()};
+ }
+}
+// panel/wall surface temperature: heated by air convection, loses net radiation to part
+function surfT(Tair,Tp,es,eeff,F){
+ const TaK=Tair+273.15,TpK=Tp+273.15; let Ts=TaK;
+ const hs=P.h; // one convective face (wall backed by insulation)
+ for(let i=0;i<20;i++){
+  const f=hs*(TaK-Ts)-F*eeff*SIG*(Ts**4-TpK**4);
+  const fp=-hs-4*F*eeff*SIG*Ts**3; Ts-=f/fp;
+ }
+ return Ts;
+}
+function sim(es,Tair,record){
+ const rho=7850,cp=500,t=P.thk/1000,C=rho*cp*t;
+ const eeff=1/(1/P.ep+1/es-1);
+ let T=P.t0,time=0,dt=2,tReach=null,out=[];
+ const tmax=7200;
+ while(time<tmax){
+  const TsK=surfT(Tair,T,es,eeff,P.F),TK=T+273.15;
+  const q=P.h*(Tair-T)+P.F*eeff*SIG*(TsK**4-TK**4);
+  T+=2*q*dt/C; time+=dt;
+  if(record&&Math.round(time)%20===0)out.push([time/60,T]);
+  if(tReach===null&&T>=P.tcure){tReach=time/60;if(!record)break;}
+  if(record&&tReach!==null&&time/60>tReach+P.hold+3)break;
+ }
+ return {tReach,total:tReach===null?null:tReach+P.hold,out};
+}
+function equivAir(es,target){
+ if(target===null)return null;
+ let lo=P.tcure+1,hi=320;
+ const f=Ta=>{const r=sim(es,Ta,false);return r.total===null?1e9:r.total};
+ if(f(hi)>target)return null; if(f(lo)<target)return lo;
+ for(let i=0;i<30;i++){const m=(lo+hi)/2;if(f(m)>target)lo=m;else hi=m}
+ return (lo+hi)/2;
+}
+function chart(series,tc){
+ const svg=document.getElementById("ch"),W=820,H=330,l=52,r=16,tp=14,b=40;
+ const xs=series.flatMap(s=>s.d.map(p=>p[0]));
+ const xmax=Math.max(5,Math.ceil(Math.max(...xs)/5)*5);
+ const ymax=Math.ceil((P.tair+10)/20)*20, ymin=0;
+ const X=v=>l+(W-l-r)*v/xmax, Y=v=>tp+(H-tp-b)*(1-(v-ymin)/(ymax-ymin));
+ let s="";
+ for(let v=ymin;v<=ymax;v+=20)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e2d9"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5b6275" font-family="Red Hat Mono">${v}</text>`;
+ const step=xmax<=20?2:xmax<=50?5:10;
+ for(let v=0;v<=xmax;v+=step)s+=`<text x="${X(v)}" y="${H-b+18}" text-anchor="middle" font-size="12" fill="#5b6275" font-family="Red Hat Mono">${v}</text>`;
+ s+=`<text x="${l}" y="${H-4}" font-size="12" fill="#5b6275">minutos en el horno</text><text x="14" y="${tp+8}" font-size="12" fill="#5b6275" transform="rotate(-90 14 ${tp+8})" text-anchor="end">°C</text>`;
+ s+=`<line x1="${l}" x2="${W-r}" y1="${Y(P.tair)}" y2="${Y(P.tair)}" stroke="#0b1f4b" stroke-dasharray="6 5"/><text x="${W-r-4}" y="${Y(P.tair)-5}" text-anchor="end" font-size="12" fill="#0b1f4b">aire ${P.tair} °C</text>`;
+ s+=`<line x1="${l}" x2="${W-r}" y1="${Y(P.tcure)}" y2="${Y(P.tcure)}" stroke="#2a9d8f" stroke-dasharray="3 4"/><text x="${W-r-4}" y="${Y(P.tcure)+15}" text-anchor="end" font-size="12" fill="#2a9d8f">curado ${P.tcure} °C</text>`;
+ series.forEach(se=>{
+  s+=`<polyline points="${se.d.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${se.c}" stroke-width="2.8"/>`;
+  if(se.tr!==null){s+=`<line x1="${X(se.tr)}" x2="${X(se.tr)}" y1="${Y(P.tcure)}" y2="${Y(ymin)}" stroke="${se.c}" stroke-dasharray="2 3"/><text x="${X(se.tr)+4}" y="${Y(ymin)-6}" font-size="12" fill="${se.c}" font-family="Red Hat Mono">${se.tr.toFixed(1)} min</text>`}
+ });
+ svg.innerHTML=s;
+ document.getElementById("lg").innerHTML=series.map(se=>`<span><i style="background:${se.c}"></i>${se.n}</span>`).join("");
+}
+const fm=v=>v===null?"no llega":v.toFixed(1);
+function run(){
+ const wb=WALLS.find(w=>w.k===P.base), wi=WALLS.find(w=>w.k===P.impr);
+ const rb=sim(wb.e,P.tair,true), ri=sim(wi.e,P.tair,true);
+ chart([{n:wb.n,c:"#8a8f9c",d:rb.out,tr:rb.tReach},{n:wi.n,c:"#e0115f",d:ri.out,tr:ri.tReach}]);
+ let red=null,speed=null,eqA=null;
+ if(rb.total&&ri.total){red=100*(1-ri.total/rb.total);speed=100*(rb.total/ri.total-1);eqA=equivAir(wi.e,rb.total);}
+ const hRed=(rb.tReach&&ri.tReach)?100*(1-ri.tReach/rb.tReach):null;
+ document.getElementById("kpis").innerHTML=
+ `<div class="kpi"><small>Calentamiento hasta ${P.tcure} °C</small><b>${fm(rb.tReach)} → ${fm(ri.tReach)}</b><small>minutos${hRed!==null?` · −${hRed.toFixed(0)} %`:""}</small></div>
+  <div class="kpi"><small>Velocidad de línea posible</small><b class="m">${speed!==null?"+"+speed.toFixed(0)+" %":"–"}</b><small>mismo horno, mismo curado</small></div>
+  <div class="kpi"><small>Tiempo total en horno</small><b>${red!==null?"−"+red.toFixed(0)+" %":"–"}</b><small>${fm(rb.total)} → ${fm(ri.total)} min</small></div>
+  <div class="kpi"><small>O bajar el aire a</small><b>${eqA!==null?eqA.toFixed(0)+" °C":"–"}</b><small>${eqA!==null?`−${(P.tair-eqA).toFixed(0)} °C con el mismo tiempo`:"no aplica"}</small></div>`;
+ let h="<tr><th>Pared</th><th>ε</th><th>Calentamiento (min)</th><th>Total (min)</th><th>vs referencia</th><th>Aire equivalente (°C)</th></tr>";
+ WALLS.forEach(w=>{
+  const r=sim(w.e,P.tair,false);
+  const vs=(r.total&&rb.total)?((r.total/rb.total-1)*100):null;
+  const ea=(w.k===P.base)?P.tair:equivAir(w.e,rb.total);
+  h+=`<tr class="${w.k===P.impr?"sel":""}"><td>${w.n}</td><td class="num">${w.e.toFixed(2)}</td><td class="num">${fm(r.tReach)}</td><td class="num">${fm(r.total)}</td><td class="num">${vs===null?"–":(vs>0?"+":"")+vs.toFixed(0)+" %"}</td><td class="num">${ea===null?"–":ea.toFixed(0)}</td></tr>`;
+ });
+ document.getElementById("tbl").innerHTML=h;
+}
+build();run();
+</script>
+
+
+</body></html>
