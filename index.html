@@ -3,1129 +3,1471 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official Open-Science Repository of ÆTHER Universal Platform Solutions, Solid State Cosmology, and Códice ÆTHER by W.H. Amelines. Indexed DOIs, Postulates I–IX, Magna Carta v3.0, and Millennium Problems Resolutions.">
     <title>ÆTHER Universal Platform Solutions | The Cosmology of the Solid State</title>
-    
-    <!-- Fuentes de Estado Sólido -->
+
+    <!-- Corporate Solid-State Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* Base y Resonancia Visual (Calibración Áurea) */
+        /* ==========================================
+           BASE & CORPORATE IDENTITY (Au-Ag-Cu + PLASMA)
+           ========================================== */
         :root {
-            --bg-color: #050508;
-            --text-main: #E0E0E0;
+            --bg-void: #050508;
+            --bg-plenum: #090a0f;
+            --bg-card: rgba(255, 255, 255, 0.025);
+            --bg-card-hover: rgba(212, 175, 55, 0.045);
+            --au-gold: #D4AF37;
+            --au-gold-bright: #FFD700;
+            --au-gold-dim: rgba(212, 175, 55, 0.25);
+            --ag-silver: #E0E0E0;
+            --cu-copper: #B87333;
+            --plasma-blue: #00D4FF;
+            --plasma-dim: rgba(0, 212, 255, 0.18);
+            --text-primary: #F5F5F7;
+            --text-es: #E0E0E0;
+            --text-en: #A0AAB2;
             --text-muted: #888899;
-            --aether-gold: #D4AF37; /* Oro Institucional (Au) */
-            --aether-gold-dim: rgba(212, 175, 55, 0.15);
-            --border-line: rgba(255, 255, 255, 0.1);
+            --border-line: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Aptos', 'Montserrat', 'Segoe UI', sans-serif;
-            font-size: 1.15rem;
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: 'Aptos', 'Rajdhani', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 1.05rem;
             line-height: 1.6;
             margin: 0;
             padding: 0;
         }
 
-        /* Estructura Principal */
+        /* ==========================================
+           STICKY TOP NAVIGATION BAR
+           ========================================== */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 8, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--au-gold-dim);
+            padding: 10px 16px;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--au-gold);
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--ag-silver);
+            text-decoration: none;
+            padding: 6px 11px;
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.02);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--bg-void);
+            background: var(--au-gold);
+            border-color: var(--au-gold);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+        }
+
+        /* ==========================================
+           MAIN LAYOUT & TYPOGRAPHY
+           ========================================== */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 40px 20px;
         }
 
-        /* Tipografía Orbitron para Títulos */
+        section, .repo-section {
+            scroll-margin-top: 76px;
+        }
+
         h1, h2, h3, h4 {
             font-family: 'Aptos', 'Montserrat', 'Segoe UI', sans-serif;
-            font-weight: 600;
+            font-weight: 700;
             margin-top: 0;
-            color: var(--aether-gold);
             letter-spacing: 1px;
         }
 
-        h1 { font-size: 2.2rem; text-align: center; margin-bottom: 5px; }
-        h2 { font-size: 1.5rem; text-align: center; color: #FFFFFF; margin-bottom: 50px; }
-        h3 { border-bottom: 1px solid var(--aether-gold-dim); padding-bottom: 10px; margin-top: 40px; }
-
-        /* Cabecera y Logo */
+        /* ==========================================
+           INSTITUTIONAL HEADER & METRICS BAR
+           ========================================== */
         .header-section {
             text-align: center;
+            padding: 30px 20px 35px 20px;
             border-bottom: 1px solid var(--border-line);
-            padding-bottom: 30px;
-            margin-bottom: 40px;
-        }
-        .header-section img {
-            max-width: 250px;
-            margin-bottom: 20px;
-            border-radius: 8px;
+            margin-bottom: 35px;
+            background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.08) 0%, rgba(5, 5, 8, 0) 65%);
         }
 
-        /* Diseño Bilingüe (Grid de 2 columnas) */
+        .header-section img {
+            max-width: 230px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--au-gold-dim);
+        }
+
+        .header-section h1 {
+            font-size: 2.3rem;
+            color: var(--au-gold);
+            margin-bottom: 6px;
+        }
+
+        .header-section h2 {
+            font-size: 1.25rem;
+            color: var(--ag-silver);
+            font-weight: 400;
+            margin-bottom: 24px;
+            letter-spacing: 1.5px;
+        }
+
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--au-gold-dim);
+            border-radius: 6px;
+            padding: 10px 18px;
+            min-width: 155px;
+            text-align: center;
+        }
+
+        .stat-num {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--au-gold-bright);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-en);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* ==========================================
+           BILINGUAL INTRODUCTION
+           ========================================== */
         .bilingual-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        
-        @media (max-width: 768px) {
-            .bilingual-grid { grid-template-columns: 1fr; }
+            gap: 30px;
+            margin-bottom: 45px;
         }
 
         .lang-block {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             padding: 25px;
-            border-left: 3px solid var(--aether-gold);
+            border-left: 3px solid var(--au-gold);
+            border-top: 1px solid var(--border-line);
+            border-right: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
             border-radius: 4px;
         }
 
         .lang-tag {
-            font-size: 0.85rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
             font-weight: 700;
-            color: var(--bg-color);
-            background-color: var(--aether-gold);
-            padding: 2px 8px;
+            color: var(--bg-void);
+            background-color: var(--au-gold);
+            padding: 3px 9px;
             border-radius: 3px;
             display: inline-block;
-            margin-bottom: 15px;
-            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 12px;
         }
 
-        /* Tarjetas de Publicaciones (Lista Profesional) */
-        .publication-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .publication-item {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid var(--border-line);
-            margin-bottom: 15px;
-            padding: 20px;
-            border-radius: 5px;
-            transition: border-color 0.3s;
-        }
-
-        .publication-item:hover {
-            border-color: var(--aether-gold-dim);
-            background: rgba(212, 175, 55, 0.02);
-        }
-
-        .pub-title {
-            font-size: 1.25rem;
+        /* ==========================================
+           SECTION HEADINGS
+           ========================================== */
+        .section-title {
+            color: var(--plasma-blue);
+            font-size: 1.65rem;
             font-weight: 700;
-            color: #FFFFFF;
-            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 4rem 0 0.5rem 0;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            text-align: center;
         }
 
-        .pub-meta {
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-en);
             font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 15px;
+            max-width: 820px;
+            margin: 0.6rem auto 2.2rem auto;
         }
 
-        .doi-link {
-            color: #58a6ff; /* Azul técnico para enlaces DOI */
-            text-decoration: none;
-            display: inline-block;
-            margin-bottom: 10px;
-            font-weight: 600;
+        .category-title {
+            color: var(--ag-silver);
+            font-size: 1.2rem;
+            margin: 2.2rem 0 1rem 0;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border-line);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: left;
         }
-        .doi-link:hover { text-decoration: underline; color: var(--aether-gold); }
 
-        /* Botones de Descarga Profesionales */
-        .btn-download {
-            display: inline-block;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.85rem;
-            text-decoration: none;
-            color: var(--bg-color);
-            background-color: var(--aether-gold);
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-weight: 700;
-            transition: all 0.3s ease;
+        /* ==========================================
+           PUBLICATIONS (AMAZON BOOKS SECTION)
+           ========================================== */
+        #publicaciones-oficiales {
+            background: linear-gradient(180deg, rgba(9, 10, 15, 0.95) 0%, rgba(15, 18, 28, 0.75) 100%);
+            padding: 3rem 2rem;
+            border-top: 2px solid var(--cu-copper);
+            border-bottom: 2px solid var(--cu-copper);
+            border-radius: 8px;
+            margin-bottom: 2.5rem;
+        }
+
+        .pub-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .pub-header h2 {
+            color: var(--au-gold);
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
             text-transform: uppercase;
         }
-        .btn-download:hover {
-            background-color: #FFFFFF;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+
+        .pub-header h3 {
+            color: var(--cu-copper);
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-weight: 500;
         }
 
-        /* Botón Invertido (Para el interactivo) */
-        .btn-outline {
-            background-color: transparent;
-            color: var(--aether-gold);
-            border: 1px solid var(--aether-gold);
-        }
-        .btn-outline:hover {
-            background-color: var(--aether-gold);
-            color: var(--bg-color);
+        .amazon-series-container {
+            max-width: 980px;
+            margin: 0 auto;
         }
 
-        /* Archivos de Datos Específicos */
-        .data-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .data-card {
-            border: 1px dashed var(--aether-gold-dim);
-            padding: 20px;
-            text-align: center;
-            background: rgba(0,0,0,0.5);
+        .amazon-card {
+            display: flex;
+            flex-direction: row;
+            gap: 1.8rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border-line);
             border-radius: 6px;
+            padding: 1.4rem;
+            margin-bottom: 1.2rem;
+            transition: background 0.3s, border-color 0.3s, transform 0.25s;
+            align-items: flex-start;
+        }
+
+        .amazon-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--au-gold-dim);
+            transform: translateY(-2px);
+        }
+
+        .amazon-card.featured-book {
+            border: 1px solid var(--au-gold);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.07) 0%, rgba(0, 212, 255, 0.04) 100%);
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.12);
+        }
+
+        .amazon-cover-wrapper {
+            flex-shrink: 0;
+            width: 128px;
+        }
+
+        .amazon-cover {
+            width: 100%;
+            height: auto;
+            box-shadow: 4px 6px 16px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 2px 6px 6px 2px;
+            border-left: 3px solid var(--au-gold);
+            background-color: #141418;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .amazon-card:hover .amazon-cover {
+            transform: scale(1.03);
+        }
+
+        .amazon-info {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .badge-new {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--bg-void);
+            background: var(--au-gold-bright);
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            width: fit-content;
+        }
+
+        .amazon-title {
+            font-size: 1.4rem;
+            color: var(--au-gold);
+            margin: 0 0 0.15rem 0;
+        }
+
+        .amazon-title-en {
+            font-size: 1.05rem;
+            color: var(--ag-silver);
+            margin: 0 0 0.85rem 0;
+            font-weight: 500;
+        }
+
+        .impact-text-es {
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0 0 0.45rem 0;
+        }
+
+        .impact-text-en {
+            color: var(--text-en);
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin: 0 0 1.1rem 0;
+            font-style: italic;
+        }
+
+        .highlight-hook {
+            color: var(--cu-copper);
+            font-weight: 700;
+        }
+
+        .amazon-buttons {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-amz {
+            padding: 0.55rem 1.1rem;
+            background: rgba(212, 175, 55, 0.07);
+            border: 1px solid var(--au-gold);
+            color: var(--au-gold);
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            letter-spacing: 0.8px;
+        }
+
+        .btn-amz:hover {
+            background: var(--au-gold);
+            color: var(--bg-void);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
+        }
+
+        .btn-amz-secondary {
+            border-color: var(--plasma-blue);
+            color: var(--plasma-blue);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .btn-amz-secondary:hover {
+            background: var(--plasma-blue);
+            color: var(--bg-void);
+            box-shadow: 0 0 14px rgba(0, 212, 255, 0.45);
+        }
+
+        /* ==========================================
+           ZENODO REPOSITORY CARDS & GRIDS
+           ========================================== */
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.6rem;
+        }
+
+        .repo-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.6rem;
+        }
+
+        .repo-card {
+            background: var(--bg-card);
+            border-top: 3px solid var(--au-gold);
+            border-left: 1px solid var(--plasma-dim);
+            border-right: 1px solid var(--plasma-dim);
+            border-bottom: 1px solid var(--plasma-dim);
+            border-radius: 5px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-color 0.25s ease;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 22px rgba(0, 212, 255, 0.28), inset 0 0 8px rgba(0, 212, 255, 0.05);
+            border-top-color: var(--plasma-blue);
+        }
+
+        .repo-card.card-featured {
+            grid-column: 1 / -1;
+            border-top: 3px solid var(--au-gold-bright);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.07) 0%, rgba(0, 212, 255, 0.04) 100%);
+        }
+
+        .repo-card.card-plasma {
+            border-top-color: var(--plasma-blue);
+        }
+
+        .repo-card.card-copper {
+            border-top-color: var(--cu-copper);
+        }
+
+        .repo-card-title {
+            color: var(--au-gold-bright);
+            font-size: 1.12rem;
+            margin: 0 0 0.45rem 0;
+            line-height: 1.35;
+        }
+
+        .repo-card-meta {
+            font-size: 0.78rem;
+            color: var(--plasma-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 0.6rem;
+        }
+
+        .repo-desc-es {
+            color: var(--text-es);
+            font-size: 0.92rem;
+            line-height: 1.55;
+            margin: 0 0 0.65rem 0;
+        }
+
+        .repo-desc-en {
+            color: var(--text-en);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            font-style: italic;
+            margin: 0 0 1.4rem 0;
+            flex-grow: 1;
+        }
+
+        .archive-links {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: -0.6rem 0 1.2rem 0;
+        }
+
+        .archive-links a {
+            color: var(--plasma-blue);
+            text-decoration: none;
+        }
+
+        .archive-links a:hover {
+            text-decoration: underline;
+            color: var(--au-gold-bright);
+        }
+
+        .repo-preview-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .repo-card:hover .repo-preview-img {
+            border-color: var(--au-gold-bright);
+            transform: scale(1.015);
+        }
+
+        .btn-group-flex {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .zenodo-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 0.95rem;
+            background-color: rgba(212, 175, 55, 0.06);
+            color: var(--au-gold-bright);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            border: 1px solid var(--au-gold);
+            border-radius: 4px;
+            transition: all 0.25s ease;
+            font-size: 0.74rem;
+            letter-spacing: 0.7px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .zenodo-btn:hover {
+            background-color: var(--au-gold-bright);
+            color: var(--bg-void);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+        }
+
+        .zenodo-btn.btn-plasma {
+            border-color: var(--plasma-blue);
+            color: var(--plasma-blue);
+            background-color: rgba(0, 212, 255, 0.05);
+        }
+
+        .zenodo-btn.btn-plasma:hover {
+            background-color: var(--plasma-blue);
+            color: var(--bg-void);
+            box-shadow: 0 0 14px rgba(0, 212, 255, 0.4);
+        }
+
+        /* ==========================================
+           FOOTER & BACK TO TOP
+           ========================================== */
+        .anchor-box {
+            text-align: center;
+            margin: 3rem 0;
+            background: var(--bg-card);
+            padding: 1.8rem;
+            border-radius: 8px;
+            border: 1px dashed var(--plasma-dim);
         }
 
         footer {
             text-align: center;
-            margin-top: 60px;
-            padding-top: 20px;
+            margin-top: 3rem;
+            padding: 2rem 1rem 3rem 1rem;
             border-top: 1px solid var(--border-line);
-            color: var(--text-muted);
+            color: var(--text-en);
             font-size: 0.9rem;
+            line-height: 1.8;
         }
-        /* Estilos para Miniaturas y Botones de Galería */
-        .preview-img {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 16px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--au-gold);
+            text-decoration: none;
+            border: 1px solid var(--au-gold-dim);
+            padding: 7px 14px;
             border-radius: 4px;
-            margin-bottom: 15px;
-            border: 1px solid var(--border-line);
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: all 0.25s ease;
         }
-        .preview-img:hover {
-            transform: scale(1.03);
-            border-color: var(--aether-gold);
+
+        .back-to-top:hover {
+            background: var(--au-gold);
+            color: var(--bg-void);
         }
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 15px;
+
+        /* ==========================================
+           RESPONSIVE BREAKPOINTS
+           ========================================== */
+        @media (max-width: 1024px) {
+            .repo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
-        .btn-view {
-            background-color: transparent;
-            color: #58a6ff;
-            border: 1px solid #58a6ff;
-        }
-        .btn-view:hover {
-            background-color: #58a6ff;
-            color: var(--bg-color);
+
+        @media (max-width: 768px) {
+            .bilingual-grid,
+            .repo-grid,
+            .repo-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .header-section h1 {
+                font-size: 1.75rem;
+            }
+            .amazon-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .amazon-info {
+                text-align: center;
+                align-items: center;
+            }
+            .amazon-buttons {
+                justify-content: center;
+            }
         }
     </style>
 </head>
-<body>
+<body id="top">
+
+<!-- ==========================================
+     STICKY NAVIGATION BAR
+     ========================================== -->
+<nav class="top-nav" aria-label="Main Navigation">
+    <div class="nav-inner">
+        <a href="#top" class="nav-brand">CÓDICE ÆTHER</a>
+        <div class="nav-links">
+            <a href="#publicaciones-oficiales" class="nav-btn">Books</a>
+            <a href="#master-documents" class="nav-btn">Magna Carta</a>
+            <a href="#postulates" class="nav-btn">Postulates I–IX</a>
+            <a href="#millennium" class="nav-btn">Millennium Problems</a>
+            <a href="#monographs" class="nav-btn">Monographs &amp; Falsification</a>
+            <a href="#raw-data" class="nav-btn">Raw Data</a>
+            <a href="#gallery" class="nav-btn">Gallery</a>
+            <a href="#author" class="nav-btn">Author &amp; Contact</a>
+        </div>
+    </div>
+</nav>
 
 <div class="container">
 
-    <!-- CABECERA INSTITUCIONAL -->
+    <!-- ==========================================
+         INSTITUTIONAL HEADER
+         ========================================== -->
     <header class="header-section">
-        <!-- Logo con la ruta segura (espacios codificados) -->
         <img src="LOGO%20AETHER%20Final%20web%202.jpg" alt="ÆTHER Universal Platform Solutions Logo">
         <h1>ÆTHER Universal Platform Solutions</h1>
-        <h2>The Cosmology of the Solid State - Open Repository</h2>
-        
+        <h2>The Cosmology of the Solid State &mdash; Open-Science Repository</h2>
+
+        <div class="stats-bar">
+            <div class="stat-pill">
+                <span class="stat-num">9</span>
+                <span class="stat-label">Official Postulates</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-num">6</span>
+                <span class="stat-label">Millennium Resolutions</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-num">31</span>
+                <span class="stat-label">Indexed Zenodo DOIs</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-num">6</span>
+                <span class="stat-label">Published Volumes</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-num">v3.0</span>
+                <span class="stat-label">Magna Carta Constitution</span>
+            </div>
+        </div>
     </header>
 
-    <!-- PRESENTACIÓN BILINGÜE -->
+    <!-- ==========================================
+         BILINGUAL INTRODUCTION
+         ========================================== -->
     <div class="bilingual-grid">
-        <!-- INGLÉS -->
         <div class="lang-block">
             <span class="lang-tag">EN | ENGLISH</span>
-            <p>Welcome to the foundational repository of <strong>The Cosmology of the Solid State and the Códice ÆTHER</strong>. This platform hosts the theoretical raw data, topological models, and open-source mathematical files that sustain our advanced logic.</p>
-            <p>We postulate that the Universe is a dynamically static Solid-State Organism, operating under the fluid mechanics of an incompressible medium (the Æther) based on Toroidal Geometry and the 3-6-9 frequency matrix. All scientific development or applied industrial technology is governed by intellectual property licensing.</p>
+            <p>Welcome to the foundational open-science repository of <strong>The Cosmology of the Solid State</strong> and <strong>Códice ÆTHER</strong>. This platform hosts the indexed Zenodo corpus, formal mathematical derivations, topological models, and raw data files sustaining our deterministic physics framework.</p>
+            <p>We postulate that the Universe is a continuous, hyperdense, incompressible medium (the <strong>Æther</strong>, &nabla; &middot; v = 0) operating as a closed <strong>Toroidal Motor</strong> governed by the 13&times;21 Fibonacci matrix (273 nodes), Base Scalar Pressure (&Phi;_s = 432 Pa), and the 3-6-9 harmonic code toward <strong>Maximum Enthalpy</strong>.</p>
         </div>
-        
-        <!-- ESPAÑOL -->
+
         <div class="lang-block">
             <span class="lang-tag">ES | ESPAÑOL</span>
-            <p>Bienvenidos al repositorio fundacional de la <strong>Cosmología del Estado Sólido y el Códice ÆTHER</strong>. Esta plataforma aloja los datos teóricos crudos, modelos topológicos y archivos matemáticos de código abierto que sustentan nuestra lógica avanzada.</p>
-            <p>Postulamos que el Universo es un Organismo de Estado Sólido dinámicamente estático, operando bajo la mecánica de fluidos de un medio incompresible (el Æther) basado en la Geometría Toroidal y la matriz de frecuencia 3-6-9. Todo desarrollo científico o tecnología industrial aplicada se rige bajo licenciamiento de propiedad intelectual.</p>
-        </div>
-    </div>
-
-<div style="background: linear-gradient(135deg, #020617 0%, #1e293b 100%); padding: 60px 20px; text-align: center; border-bottom: 4px solid #fbbf24; color: #f1f5f9; font-family: 'Arial', sans-serif;">
-    
-    <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
-        
-      </div>
-
-   <!-- ==========================================
-     SECCIÓN: PUBLICACIONES OFICIALES (ESTILO COMPACTO Y DE IMPACTO)
-     ========================================== -->
-<style>
-  :root {
-    --aether-plenum: #090a0f;
-    --au-gold: #D4AF37;
-    --ag-silver: #E0E0E0;
-    --cu-copper: #B87333;
-    --text-primary: #F5F5F7;
-    --text-en: #A0AAB2; 
-  }
-
-  #publicaciones-oficiales {
-    background-color: var(--aether-plenum);
-    color: var(--text-primary);
-    padding: 3rem 2rem;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    border-top: 1px solid var(--cu-copper);
-    border-bottom: 1px solid var(--cu-copper);
-  }
-
-  .pub-header {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  .pub-header h2 {
-    color: var(--au-gold);
-    font-size: 2.2rem;
-    letter-spacing: 2px;
-    margin-bottom: 0;
-    text-transform: uppercase;
-  }
-  
-  .pub-header h3 {
-    color: var(--cu-copper);
-    font-size: 1.3rem;
-    letter-spacing: 1px;
-    margin-top: 5px;
-    text-transform: uppercase;
-    font-weight: 400;
-  }
-
-  .amazon-series-container {
-    max-width: 950px;
-    margin: 0 auto;
-  }
-
-  .category-title {
-    color: var(--ag-silver);
-    font-size: 1.4rem;
-    margin: 2.5rem 0 1rem 0;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    text-align: left;
-  }
-
-  /* Tarjeta Ultradensa Estilo Catálogo */
-  .amazon-card {
-    display: flex;
-    flex-direction: row;
-    gap: 2rem;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255,255,255, 0.05);
-    border-radius: 6px;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-    transition: background 0.3s, border-color 0.3s;
-    align-items: flex-start;
-  }
-
-  .amazon-card:hover {
-    background: rgba(212, 175, 55, 0.03);
-    border-color: rgba(212, 175, 55, 0.3);
-  }
-
-  .amazon-cover-wrapper {
-    flex-shrink: 0;
-    width: 130px;
-  }
-
-  .amazon-cover {
-    width: 100%;
-    height: auto;
-    box-shadow: 4px 6px 15px rgba(0,0,0,0.7);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 2px 6px 6px 2px;
-    border-left: 3px solid var(--au-gold); 
-    background-color: #1a1a1a;
-    transition: transform 0.3s ease;
-  }
-
-  .amazon-card:hover .amazon-cover {
-    transform: scale(1.03);
-  }
-
-  /* Forzar Alineación a la Izquierda */
-  .amazon-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    flex-grow: 1;
-    text-align: left;
-  }
-
-  .amazon-title {
-    font-size: 1.5rem;
-    color: var(--au-gold);
-    margin: 0 0 0.2rem 0;
-    font-weight: 700;
-  }
-
-  .amazon-title-en {
-    font-size: 1.1rem;
-    color: var(--ag-silver);
-    margin: 0 0 1rem 0;
-    font-weight: 400;
-  }
-
-  /* Estilos de Impacto (Hook de Venta) */
-  .impact-text-es {
-    color: #FFFFFF;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin: 0 0 0.5rem 0;
-  }
-  
-  .impact-text-en {
-    color: var(--text-en);
-    font-size: 0.9rem;
-    line-height: 1.4;
-    margin: 0 0 1.2rem 0;
-    font-style: italic;
-  }
-
-  .highlight-hook {
-    color: var(--cu-copper);
-    font-weight: 700;
-  }
-
-  .amazon-buttons {
-    margin-top: auto;
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-  }
-
-  .btn-amz {
-    padding: 0.6rem 1.2rem;
-    background: rgba(212, 175, 55, 0.05);
-    border: 1px solid var(--au-gold);
-    color: var(--au-gold);
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    transition: all 0.3s ease;
-    letter-spacing: 1px;
-  }
-
-  .btn-amz:hover {
-    background: var(--au-gold);
-    color: var(--aether-plenum);
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
-  }
-
-  @media (max-width: 650px) {
-    .amazon-card {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .amazon-info {
-      text-align: center;
-    }
-    .amazon-buttons {
-      justify-content: center;
-    }
-  }
-</style>
-
-<section id="publicaciones-oficiales">
-  <div class="pub-header">
-    <h2>COSMOLOGY OF THE SOLID STATE Series</h2>
-    <h3>Serie COSMOLOGÍA DEL ESTADO SÓLIDO</h3>
-  </div>
-
-  <div class="amazon-series-container">
-
-    <!-- I. LA TRILOGÍA -->
-    <h4 class="category-title">I. La Trilogía del Estado Sólido / The Solid State Trilogy</h4>
-
-    <!-- LIBRO 1 -->
-    <div class="amazon-card">
-      <div class="amazon-cover-wrapper">
-        <img src="Portada_Logica.jpg" alt="La Lógica del Estado Sólido" class="amazon-cover">
-      </div>
-      <div class="amazon-info">
-        <h3 class="amazon-title">La Lógica del Estado Sólido</h3>
-        <h4 class="amazon-title-en">The Logic of the Solid State</h4>
-        
-        <p class="impact-text-es"><span class="highlight-hook">El tratado maestro que reescribe la física fundamental.</span> Descubre cómo la Succión Hidrodinámica y la Matriz 13x21 reemplazan el "vacío cuántico", unificando la mecánica de fluidos con tu propio biocampo.</p>
-        <p class="impact-text-en"><span class="highlight-hook">The master treatise rewriting fundamental physics.</span> Discover how Hydrodynamic Suction and the 13x21 Matrix replace the "quantum vacuum", unifying fluid mechanics with your own biofield.</p>
-        
-        <div class="amazon-buttons">
-          <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Kindle & Print)</a>
-          <a href="https://www.amazon.com/-/es/dp/B0HCTJCMFK?binding=kindle_edition&ref=dbs_dp_rwt_sb_pc_tkin" target="_blank" rel="noopener noreferrer" class="btn-amz">EN (Kindle & Print)</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- LIBRO 2 -->
-    <div class="amazon-card">
-      <div class="amazon-cover-wrapper">
-        <img src="Portada_Ingenieria.jpg" alt="La Ingeniería del Estado Sólido" class="amazon-cover">
-      </div>
-      <div class="amazon-info">
-        <h3 class="amazon-title">La Ingeniería del Estado Sólido</h3>
-        <h4 class="amazon-title-en">The Engineering of the Solid State</h4>
-        
-        <p class="impact-text-es"><span class="highlight-hook">Transmuta la entropía en energía inagotable.</span> El manual definitivo para construir hardware de fricción cero. Domina la aplicación industrial del Rotor Helicoidal y el Turbo-Ducto hacia la Entalpía Máxima.</p>
-        <p class="impact-text-en"><span class="highlight-hook">Transmute entropy into endless energy.</span> The definitive manual for building zero-friction hardware. Master the industrial application of the Helical Rotor and the Turbo-Duct toward Maximum Enthalpy.</p>
-        
-        <div class="amazon-buttons">
-          <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Kindle & Print)</a>
-          <a href="https://www.amazon.com/-/es/dp/B0HCTJCMFK?binding=kindle_edition&ref=dbs_dp_rwt_sb_pc_tkin" target="_blank" rel="noopener noreferrer" class="btn-amz">EN (Kindle & Print)</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- LIBRO 3 -->
-    <div class="amazon-card">
-      <div class="amazon-cover-wrapper">
-        <img src="Portada_Consciencia.jpg" alt="La Consciencia del Estado Sólido" class="amazon-cover">
-      </div>
-      <div class="amazon-info">
-        <h3 class="amazon-title">La Consciencia del Estado Sólido</h3>
-        <h4 class="amazon-title-en">The Consciousness of the Solid State</h4>
-        
-        <p class="impact-text-es"><span class="highlight-hook">Sincroniza tu biocampo con la Mente Galáctica.</span> Expansión absoluta de la psicología sintrópica: domina las frecuencias 3-6-9 para operar como una antena biológica de alta resonancia.</p>
-        <p class="impact-text-en"><span class="highlight-hook">Synchronize your biofield with the Galactic Mind.</span> Absolute expansion of syntropic psychology: master the 3-6-9 frequencies to operate as a high-resonance biological antenna.</p>
-        
-        <div class="amazon-buttons">
-          <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Kindle & Print)</a>
-          <a href="https://www.amazon.com/-/es/dp/B0HCTJCMFK?binding=kindle_edition&ref=dbs_dp_rwt_sb_pc_tkin" target="_blank" rel="noopener noreferrer" class="btn-amz">EN (Kindle & Print)</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- II. COMPLEMENTOS -->
-    <h4 class="category-title" style="margin-top: 3.5rem;">II. Tratados y Complementos / Treatises and Supplements</h4>
-
-    <!-- LIBRO 4 -->
-    <div class="amazon-card">
-      <div class="amazon-cover-wrapper">
-        <img src="Portada_Codice.jpg" alt="El Códice ÆTHER" class="amazon-cover">
-      </div>
-      <div class="amazon-info">
-        <h3 class="amazon-title">El Códice ÆTHER</h3>
-        <h4 class="amazon-title-en">The Códice ÆTHER</h4>
-        
-        <p class="impact-text-es"><span class="highlight-hook">La física de vanguardia explicada para todos.</span> El Manual del Universo Cotidiano. Domina los principios del Æther y aplica la mecánica del Estado Sólido en tu vida diaria, sin ecuaciones complejas.</p>
-        <p class="impact-text-en"><span class="highlight-hook">Cutting-edge physics explained for everyone.</span> The Manual of the Everyday Universe. Master the principles of the Æther and apply Solid State mechanics to your daily life, without complex equations.</p>
-        
-        <div class="amazon-buttons">
-          <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Kindle & Print)</a>
-          <a href="https://www.amazon.com/-/es/dp/B0HCTJCMFK?binding=kindle_edition&ref=dbs_dp_rwt_sb_pc_tkin" target="_blank" rel="noopener noreferrer" class="btn-amz">EN (Kindle & Print)</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- LIBRO 5 -->
-    <div class="amazon-card">
-      <div class="amazon-cover-wrapper">
-        <img src="Portada_Dossier.jpg" alt="El Dossier de Evidencias" class="amazon-cover">
-      </div>
-      <div class="amazon-info">
-        <h3 class="amazon-title">El Dossier de Evidencias</h3>
-        <h4 class="amazon-title-en">The Evidence Dossier</h4>
-        
-        <p class="impact-text-es"><span class="highlight-hook">El fin de la física de la escasez.</span> La prueba táctica e irrefutable que desmantela el modelo estándar, falsificando empíricamente el "vacío" y exponiendo la verdad del Vórtice Periódico.</p>
-        <p class="impact-text-en"><span class="highlight-hook">The end of scarcity physics.</span> The tactical, irrefutable proof that dismantles the standard model, empirically falsifying the "void" and exposing the truth of the Periodic Vortex.</p>
-        
-        <div class="amazon-buttons">
-          <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Kindle & Print)</a>
-          <a href="https://www.amazon.com/-/es/dp/B0HCTJCMFK?binding=kindle_edition&ref=dbs_dp_rwt_sb_pc_tkin" target="_blank" rel="noopener noreferrer" class="btn-amz">EN (Kindle & Print)</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-<!-- ==========================================
-     FIN DE SECCIÓN: PUBLICACIONES OFICIALES
-     ========================================== -->
-</div>
-</div>
-    
-<!-- ==========================================
-     REPOSITORIO ACADÉMICO ÆTHER - COMPENDIO TOTAL
-     DOCUMENTO COMPLETO INTEGRADO
-     ========================================== -->
-<style>
-  :root {
-    --aether-plenum: #090a0f;
-    --solar-yellow: #FFD700;
-    --plasma-blue: #00D4FF;
-    --text-primary: #F5F5F7;
-    --text-es: #E0E0E0;
-    --text-en: #A0AAB2;
-    --bg-card: rgba(255, 255, 255, 0.02);
-    --border-card: rgba(0, 212, 255, 0.15);
-  }
-
-  .aether-repository {
-    background-color: var(--aether-plenum);
-    color: var(--text-primary);
-    padding: 5rem 2rem;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  }
-
-  .repo-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .repo-section-title {
-    color: var(--plasma-blue);
-    font-size: 1.8rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-top: 4rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
-    padding-bottom: 0.8rem;
-    text-align: center;
-  }
-
-  .repo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.5rem;
-  }
-
-  .repo-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem;
-  }
-
-  .repo-card {
-    background: var(--bg-card);
-    border-top: 3px solid var(--solar-yellow);
-    border-left: 1px solid var(--border-card);
-    border-right: 1px solid var(--border-card);
-    border-bottom: 1px solid var(--border-card);
-    border-radius: 4px;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
-  }
-
-  /* EFECTO PLASMA ACTIVADO */
-  .repo-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 25px rgba(0, 212, 255, 0.4), inset 0 0 10px rgba(0, 212, 255, 0.05);
-    border-top-color: var(--plasma-blue);
-  }
-
-  .repo-card-title {
-    color: var(--solar-yellow);
-    font-size: 1.2rem;
-    margin: 0 0 0.5rem 0;
-    line-height: 1.3;
-  }
-
-  .repo-card-meta {
-    font-size: 0.85rem;
-    color: var(--plasma-blue);
-    margin-bottom: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding-bottom: 0.8rem;
-  }
-
-  .repo-desc-es {
-    color: var(--text-es);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 0.8rem;
-  }
-
-  .repo-desc-en {
-    color: var(--text-en);
-    font-size: 0.9rem;
-    line-height: 1.5;
-    font-style: italic;
-    margin-bottom: 2rem;
-    flex-grow: 1; 
-  }
-
-  .repo-preview-img {
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
-    margin-bottom: 1.5rem;
-    border: 1px solid rgba(0, 212, 255, 0.2);
-    transition: border-color 0.3s ease;
-  }
-
-  .repo-card:hover .repo-preview-img {
-    border-color: var(--solar-yellow);
-  }
-
-  .btn-group-flex {
-    display: flex;
-    gap: 10px;
-    margin-top: auto;
-    width: 100%;
-  }
-
-  .zenodo-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.8rem 1rem;
-    background-color: rgba(255, 215, 0, 0.05);
-    color: var(--solar-yellow);
-    text-decoration: none;
-    font-weight: 600;
-    border: 1px solid var(--solar-yellow);
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    flex: 1;
-    text-align: center;
-  }
-
-  .zenodo-btn:hover {
-    background-color: var(--solar-yellow);
-    color: var(--aether-plenum);
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-  }
-  
-  .zenodo-btn span {
-    font-weight: normal;
-    margin-right: 5px;
-  }
-
-  .errata-container {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  @media (max-width: 1024px) {
-    .repo-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .repo-grid, .repo-grid-2 {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-
-<div class="aether-repository">
-  <div class="repo-container">
-
-    <!-- ==========================================
-         SECCIÓN I: POSTULADOS FUNDACIONALES
-         ========================================== -->
-    <h2 class="repo-section-title" style="margin-top: 0;">I. Foundational Postulates / Postulados Fundacionales</h2>
-
-    <div class="repo-grid">
-      <!-- Postulado I -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Postulate I: The Universal Toroidal Engine</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Published</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Termodinámica de fluidos etéricos y el axioma de creación sintrópica.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> Thermodynamics of Aetheric Fluids and the Axiom of Syntropic Creation.</p>
-        <a href="https://doi.org/10.5281/zenodo.19521973" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19521973</a>
-      </div>
-
-      <!-- Postulado II -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Postulate II: The Quantum Information Substrate</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Published</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Dinámica de fluidos del vacío electrodinámico y el principio de autoorganización sintrópica.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> Fluid Dynamics of the Electrodynamic Vacuum and the Principle of Syntropic Self-Organization.</p>
-        <a href="https://doi.org/10.5281/zenodo.19521973" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19521973</a>
-      </div>
-
-      <!-- Postulado III -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Postulate III: The Universal Symphony</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Published</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Cimática cósmica, mecánica de ondas y escalamiento fractal de la materia.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> Cosmic Cymatics, Wave Mechanics and Fractal Scaling of Matter.</p>
-        <a href="https://doi.org/10.5281/zenodo.19521973" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19521973</a>
-      </div>
-
-      <!-- Postulado IV -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Postulate IV: The Atomic Architecture of the Solid State</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Published</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> El vórtice periódico toroidal y la mecánica del enlace intersticial.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> The Toroidal Periodic Vortex and the Mechanics of Interstitial Bonding.</p>
-        <a href="https://doi.org/10.5281/zenodo.19542763" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19542763</a>
-      </div>
-
-      <!-- Addendum IV -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Addendum IV: The DNA of the Universe</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Published</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Topología Estructural de la Geometría Universal de los Elementos.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> Structural Topology of the Universal Geometry of the Elements.</p>
-        <a href="https://doi.org/10.5281/zenodo.19619217" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19619217</a>
-      </div>
-
-      <!-- Postulado V -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Postulate V: The Geodesic Architecture of the Unified Field</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Published</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> El código 3-6-9 y la redefinición volumétrica de la Constante de Planck.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> The 3-6-9 Code and the Volumetric Redefinition of Planck's Constant.</p>
-        <a href="https://doi.org/10.5281/zenodo.19637986" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19637986</a>
-      </div>
-    </div>
-
-
-    <!-- ==========================================
-         SECCIÓN II: MONOGRAFÍAS TÉCNICAS
-         ========================================== -->
-    <h2 class="repo-section-title">II. Technical Monographs / Monografías Técnicas</h2>
-
-    <div class="repo-grid">
-      <!-- Monografía I -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Technical Monography I: THE SOLID STATE MANIFESTO</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Preprint</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Refutación hidrodinámica del vacío absoluto, reemplazando el cálculo relativista con las ecuaciones de fluidos perfectos.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> Hydrodynamic refutation of the absolute vacuum, replacing relativistic calculus with perfect fluid equations.</p>
-        <a href="https://doi.org/10.5281/zenodo.19994873" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19994873</a>
-      </div>
-
-      <!-- Monografía II -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Technical Monography II: THE TOPOLOGY OF COSMIC DNA</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Preprint</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Reemplaza la Tabla Periódica plana por una matriz toroidal tridimensional basada en las parastiquias de Fibonacci (13x21).</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> Replaces the flat Periodic Table with a three-dimensional toroidal matrix based on Fibonacci parastichies (13x21).</p>
-        <a href="https://doi.org/10.5281/zenodo.19995435" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19995435</a>
-      </div>
-
-      <!-- Monografía III -->
-      <div class="repo-card">
-        <h3 class="repo-card-title">Technical Monography III: THE FLUID MECHANICS OF ENERGY and THE AMELINES TENSOR</h3>
-        <div class="repo-card-meta">Author: W.H. Amelines | Status: Preprint</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Demostración matemática que reemplaza E=mc² por el Teorema de Impedancia Energética.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> Mathematical demonstration replacing E=mc² with the Energy Impedance Theorem.</p>
-        <a href="https://doi.org/10.5281/zenodo.19995654" target="_blank" rel="noopener noreferrer" class="zenodo-btn"><span>Zenodo DOI:</span> 10.5281/zenodo.19995654</a>
-      </div>
-    </div>
-
-
-    <!-- ==========================================
-         SECCIÓN III: ERRATAS Y UNIFICACIÓN
-         ========================================== -->
-    <h2 class="repo-section-title">III. Official Errata & Terminological Unification / Notas Aclaratorias</h2>
-
-    <div class="errata-container">
-      <div class="repo-card" style="border-top-color: var(--plasma-blue);">
-        <h3 class="repo-card-title" style="color: var(--plasma-blue);">Errata Notice: Epistemological Consolidation of the Códice ÆTHER</h3>
-        <div class="repo-card-meta" style="color: var(--solar-yellow);">Author: W.H. Amelines | Status: Official Supplement / Preprint</div>
-        <p class="repo-desc-es"><strong>[ES]</strong> Este documento resuelve matemáticamente la asimetría tipográfica del ciclo toroidal en el Postulado I y establece la unificación definitiva de conceptos (Masa como Impedancia, Velocidad de la Luz y Gravedad Acústica) según el marco final de la serie Cosmología de Estado Sólido.</p>
-        <p class="repo-desc-en"><strong>[EN]</strong> This document mathematically resolves the typographical asymmetry of the toroidal cycle in Postulate I and establishes the definitive unification of concepts (Mass as Impedance, Speed of Light, and Acoustic Gravity) according to the final framework of the Solid-State Cosmology series.</p>
-        <a href="https://doi.org/10.5281/zenodo.20368442" target="_blank" rel="noopener noreferrer" class="zenodo-btn" style="border-color: var(--plasma-blue); color: var(--plasma-blue);"><span>Zenodo DOI:</span> 10.5281/zenodo.20368442</a>
-      </div>
-    </div>
-
-  <!-- ==========================================
-         SECCIÓN IV: DATOS CRUDOS E INTERACTIVOS
-         ========================================== -->
-    <h2 class="repo-section-title">IV. RAW DATA MATRIX / DATOS CRUDOS E INTERACTIVOS</h2>
-
-    <div class="repo-grid-2">
-        
-        <!-- Dato 1: Excel -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">Geometría Universal de los Elementos 3-6-9</h3>
-            <p class="repo-desc-es"><strong>[ES]</strong> Fuente de datos (.xlsx) con cálculos de hidro-impedancia para los 118 elementos.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Data source (.xlsx) with hydro-impedance calculations for the 118 elements.</p>
-            <a href="Geometria Universal de los Elementos 3-6-9.xlsx" class="zenodo-btn" download>Download Excel Data</a>
-        </div>
-        
-        <!-- Dato 2: OpenSCAD -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">Modelo Topológico 3D (13x21)</h3>
-            <p class="repo-desc-es"><strong>[ES]</strong> Código fuente OpenSCAD (.scad) para el renderizado de la resonancia estructural.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> OpenSCAD source code (.scad) for structural resonance rendering.</p>
-            <a href="Vortex_periodic_Table 4.scad" class="zenodo-btn" download>Download OpenSCAD File</a>
-        </div>
-
-        <!-- Dato 3: Interactive Sunflower -->
-        <div class="repo-card" style="border-top-color: var(--solar-yellow); background: rgba(255, 215, 0, 0.02);">
-            <h3 class="repo-card-title" style="color: var(--solar-yellow);">Interactive Chemical Sunflower</h3>
-            <p class="repo-desc-es"><strong>[ES]</strong> Renderizado web interactivo de la Matriz UGE. Visualice las Parastiquias 13x21 y los Nodos Intersticiales.</p>
-            <p class="repo-desc-en" style="color: var(--text-es);"><strong>[EN]</strong> Web-based interactive rendering of the UGE Matrix. Visualize the 13x21 Parastichies and Interstitial Nodes.</p>
-            <a href="Phyllotactic_Matrix_Chemical_Sunflower_Architecture.html" target="_blank" class="zenodo-btn" style="border-color: var(--solar-yellow); color: var(--solar-yellow);">OPEN INTERACTIVE MATRIX</a>
-        </div>
-
-        <!-- Dato 4: Presentación -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">Official Presentation: La Lógica del Estado Sólido</h3>
-            <p class="repo-desc-es"><strong>[ES]</strong> Diapositivas en PDF detallando la Cosmología del Estado Sólido, el Motor Toroidal y la Matriz 13x21.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> PDF slides detailing the Solid State Cosmology, Toroidal Engine, and the 13x21 Matrix.</p>
-            <a href="Presentacion_Logica_Estado_Solido.pdf" class="zenodo-btn" download>Download PDF</a>
-        </div>
-        
-        <!-- Dato 5: Glosario Matemático Maestro (Nodo Central) -->
-        <div class="repo-card" style="grid-column: 1 / -1; text-align: center; border-top-color: var(--solar-yellow); background: rgba(212, 175, 55, 0.02);">
-            <h3 class="repo-card-title" style="color: var(--solar-yellow);">Master Mathematical Glossary / Glosario Matemático Maestro</h3>
-            <p class="repo-desc-es"><strong>[ES]</strong> Compendio Oficial de Ecuaciones, Tensores y Algoritmos de la Cosmología de Estado Sólido.</p>
-            <p class="repo-desc-en" style="color: var(--text-es);"><strong>[EN]</strong> Official Compendium of Equations, Tensors, and Algorithms of Solid State Cosmology.</p>
-            <a href="GLOSARIO MATEMÁTICO MAESTRO DEL Códice ÆTHER.pdf" target="_blank" class="zenodo-btn" style="border-color: var(--solar-yellow); color: var(--solar-yellow);">OPEN MASTER GLOSSARY (PDF)</a>
-        </div>
-                            
-    </div>
-    <!-- ==========================================
-         SECCIÓN V: GALERÍA DE DIAGRAMAS
-         ========================================== -->
-    <h2 class="repo-section-title">V. HIGH-RESOLUTION GRAPHICS / GALERÍA DE DIAGRAMAS</h2>
-    
-    <p class="repo-desc-es" style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto;">
-        <span style="color:var(--plasma-blue); font-weight:bold;">[EN]</span> View or download the official full-color, high-resolution diagrams referenced in the Postulates and Monographs.<br>
-        <span style="color:var(--plasma-blue); font-weight:bold;">[ES]</span> Visualice o descargue los diagramas oficiales a todo color y en alta resolución referenciados en la literatura.
-    </p>
-
-    <div class="repo-grid-2">
-        
-        <!-- Gráfico 1 -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">The Universal Toroidal Engine</h3>
-            <a href="Primordial Toroidal Engine.png" target="_blank">
-                <img src="Primordial Toroidal Engine.png" alt="Primordial Toroidal Engine" class="repo-preview-img">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Motor Toroidal Primordial (PTPU): Render a todo color de la dinámica de fluidos etéricos.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Primordial Toroidal Engine (PTPU): Full-color render of the Aetheric fluid dynamics.</p>
-            <div class="btn-group-flex">
-                <a href="Primordial Toroidal Engine.png" target="_blank" class="zenodo-btn">VIEW</a>
-                <a href="Primordial Toroidal Engine.png" class="zenodo-btn" download>DL HD</a>
-            </div>
-        </div>
-        
-        <!-- Gráfico 2 -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">The Biological Torus</h3>
-            <a href="TOROIDE BIOLOGICO.png" target="_blank">
-                <img src="TOROIDE BIOLOGICO.png" alt="Toroide Biológico" class="repo-preview-img">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Toroide Biológico: Escalamiento sintrópico desde el macrocosmos hasta el biocampo humano.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Biological Torus: Syntropic scaling from the macro-cosmos to the biofield.</p>
-            <div class="btn-group-flex">
-                <a href="TOROIDE BIOLOGICO.png" target="_blank" class="zenodo-btn">VIEW</a>
-                <a href="TOROIDE BIOLOGICO.png" class="zenodo-btn" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 3 -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">The Brachistochrone Curve</h3>
-            <a href="BRAQUISTOCRONA.png" target="_blank">
-                <img src="BRAQUISTOCRONA.png" alt="Braquistócrona" class="repo-preview-img">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Braquistócrona: La curva de descenso más rápido, mapeando la implosión centrípeta.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Brachistochrone: The curve of fastest descent, mapping the centripetal implosion.</p>
-            <div class="btn-group-flex">
-                <a href="BRAQUISTOCRONA.png" target="_blank" class="zenodo-btn">VIEW</a>
-                <a href="BRAQUISTOCRONA.png" class="zenodo-btn" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 4 -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">The Universe Octaves (3-6-9)</h3>
-            <a href="Universe Octaves.png" target="_blank">
-                <img src="Universe Octaves.png" alt="Octavas del Universo" class="repo-preview-img">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Octavas del Universo: Contexto toroidal que mapea la resonancia acústica hacia los elementos.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Universe Octaves: Toroidal context mapping acoustic resonance to elements.</p>
-            <div class="btn-group-flex">
-                <a href="Universe Octaves.png" target="_blank" class="zenodo-btn">VIEW</a>
-                <a href="Universe Octaves.png" class="zenodo-btn" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 5 -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">Solid-State Cosmology</h3>
-            <a href="Cosmology of the Solid State.png" target="_blank">
-                <img src="Cosmology of the Solid State.png" alt="El Universo" class="repo-preview-img">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Cosmología del Estado Sólido: Diagrama conceptual maestro oficial.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Cosmology of the Solid State: Official master conceptual diagram.</p>
-            <div class="btn-group-flex">
-                <a href="Cosmology of the Solid State.png" target="_blank" class="zenodo-btn">VIEW</a>
-                <a href="Cosmology of the Solid State.png" class="zenodo-btn" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 6 -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">Geodesic Knot Rupture</h3>
-            <a href="Geodesic knot rupture.png" target="_blank">
-                <img src="Geodesic knot rupture.png" alt="Ruptura del Nodo" class="repo-preview-img">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Ruptura del Nodo Geodésico: Ilustración topológica de la mecánica de ondas y choques.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Geodesic Knot Rupture: Topological illustration of wave mechanics and shocks.</p>
-            <div class="btn-group-flex">
-                <a href="Geodesic knot rupture.png" target="_blank" class="zenodo-btn">VIEW</a>
-                <a href="Geodesic knot rupture.png" class="zenodo-btn" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 7 -->
-        <div class="repo-card">
-            <h3 class="repo-card-title">Cuboctahedron (Equilibrium Vector)</h3>
-            <a href="CUBOCTAHEDRON.png" target="_blank">
-                <img src="CUBOCTAHEDRON.png" alt="Cuboctahedron" class="repo-preview-img">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Cuboctaedro: La geometría energética de punto cero y matriz tridimensional del vacío.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Cuboctahedron: The zero-point energetic geometry and 3D matrix of the vacuum.</p>
-            <div class="btn-group-flex">
-                <a href="CUBOCTAHEDRON.png" target="_blank" class="zenodo-btn">VIEW</a>
-                <a href="CUBOCTAHEDRON.png" class="zenodo-btn" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 8 -->
-        <div class="repo-card" style="border-top-color: var(--solar-yellow);">
-            <h3 class="repo-card-title" style="color: var(--solar-yellow);">Universal Geometry of the Elements</h3>
-            <a href="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" target="_blank">
-                <img src="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" alt="UGE Map" class="repo-preview-img" style="border-color: var(--solar-yellow);">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Mapa Maestro UGE: La matriz completa escalada en HD del Vórtice Periódico.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> UGE Master Map: The complete upscaled HD matrix of the Periodic Vortex.</p>
-            <div class="btn-group-flex">
-                <a href="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" target="_blank" class="zenodo-btn" style="border-color:var(--solar-yellow); color:var(--solar-yellow);">VIEW</a>
-                <a href="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" class="zenodo-btn" style="border-color:var(--solar-yellow); color:var(--solar-yellow);" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 9 -->
-        <div class="repo-card" style="border-top-color: var(--solar-yellow);">
-            <h3 class="repo-card-title" style="color: var(--solar-yellow);">Table Universal Geometry of the Elements</h3>
-            <a href="Tabla - Geometría Universal de los Elementos.png" target="_blank">
-                <img src="Tabla - Geometría Universal de los Elementos.png" alt="UGE Table" class="repo-preview-img" style="border-color: var(--solar-yellow);">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Tabla UGE: Propiedades tabuladas y organizadas del Vórtice Periódico.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> UGE Table: Detailed tabulated properties of the Periodic Vortex.</p>
-            <div class="btn-group-flex">
-                <a href="Tabla - Geometría Universal de los Elementos.png" target="_blank" class="zenodo-btn" style="border-color:var(--solar-yellow); color:var(--solar-yellow);">VIEW</a>
-                <a href="Tabla - Geometría Universal de los Elementos.png" class="zenodo-btn" style="border-color:var(--solar-yellow); color:var(--solar-yellow);" download>DL HD</a>
-            </div>
-        </div>
-
-        <!-- Gráfico 10 -->
-        <div class="repo-card" style="border-top-color: var(--solar-yellow);">
-            <h3 class="repo-card-title" style="color: var(--solar-yellow);">Solfeggio Sequence in UGE</h3>
-            <a href="Solfeggio Secuence in UGE.png" target="_blank">
-                <img src="Solfeggio Secuence in UGE.png" alt="Solfeggio Sequence" class="repo-preview-img" style="border-color: var(--solar-yellow);">
-            </a>
-            <p class="repo-desc-es"><strong>[ES]</strong> Secuencia Solfeggio: Mapeo armónico sobre la Geometría Universal de los Elementos.</p>
-            <p class="repo-desc-en"><strong>[EN]</strong> Solfeggio Sequence mapping across the Universal Geometry of Elements.</p>
-            <div class="btn-group-flex">
-                <a href="Solfeggio Secuence in UGE.png" target="_blank" class="zenodo-btn" style="border-color:var(--solar-yellow); color:var(--solar-yellow);">VIEW</a>
-                <a href="Solfeggio Secuence in UGE.png" class="zenodo-btn" style="border-color:var(--solar-yellow); color:var(--solar-yellow);" download>DL HD</a>
-            </div>
-        </div>
-        
-    </div>
-
-    <!-- ==========================================
-         SECCIÓN VI: SOBRE EL AUTOR
-         ========================================== -->
-    <h2 class="repo-section-title">VI. ABOUT THE ARCHITECT / SOBRE EL AUTOR</h2>
-    
-    <div class="repo-grid-2">
-        <!-- INGLÉS -->
-        <div class="repo-card" style="border-top-color: var(--solar-yellow);">
-            <div class="repo-card-meta" style="color: var(--solar-yellow); font-weight: bold;">EN | ABOUT THE AUTHOR</div>
-            <p class="repo-desc-es" style="margin-bottom: 0;"><strong>William Herrera Amelines</strong> is an independent researcher, visionary thinker, and the architect of Solid-State Cosmology and the Códice ÆTHER. He is the author of <em>The Logic of the Solid State</em>, <em>The Códice ÆTHER - The Everyday Universe Manual</em>, and <em>Solid-State Engineering</em>, revolutionary works based on his 5 Scientific Postulates. These postulates are formally published, indexed, and safeguarded under the academic rigor of the OpenAIRE global network, the CERN repository (Zenodo), his ORCID registry (0009-0003-2206-6342), and his Science Researcher ID PWF-6028-2026.</p>
-        </div>
-        
-        <!-- ESPAÑOL -->
-        <div class="repo-card" style="border-top-color: var(--plasma-blue);">
-            <div class="repo-card-meta" style="color: var(--plasma-blue); font-weight: bold;">ES | SOBRE EL AUTOR</div>
-            <p class="repo-desc-es" style="margin-bottom: 0;"><strong>William Herrera Amelines</strong> es un investigador independiente, pensador visionario y el arquitecto de la Cosmología del Estado Sólido y el Códice ÆTHER (Postulados). Es el autor de <em>La Lógica del Estado Sólido</em>, <em>El Códice ÆTHER - El Manual del Universo Cotidiano</em> y de <em>La Ingeniería del Estado Sólido</em>, obras revolucionarias fundamentadas en sus 5 Postulados Científicos, los cuales se encuentran formalmente publicados, indexados y salvaguardados bajo el rigor académico de la red global OpenAIRE, el repositorio del CERN (Zenodo), su registro ORCID (0009-0003-2206-6342) y su Science Researcher ID PWF-6028-2026.</p>
+            <p>Bienvenidos al repositorio fundacional de ciencia abierta de la <strong>Cosmología del Estado Sólido</strong> y el <strong>Códice ÆTHER</strong>. Esta plataforma aloja el corpus indexado en Zenodo, las derivaciones matemáticas formales, modelos topológicos y archivos de datos crudos que sustentan nuestra física determinista.</p>
+            <p>Postulamos que el Universo es un medio continuo, hiperdenso e incompresible (el <strong>Æther</strong>, &nabla; &middot; v = 0) que opera como un <strong>Motor Toroidal</strong> cerrado regido por la matriz de Fibonacci 13&times;21 (273 nodos), la Presión Escalar Base (&Phi;_s = 432 Pa) y el código armónico 3-6-9 hacia la <strong>Entalpía Máxima</strong>.</p>
         </div>
     </div>
 
     <!-- ==========================================
-         SECCIÓN VII: CONTACTO Y COMUNIDAD
+         OFFICIAL PUBLICATIONS (AMAZON SERIES)
          ========================================== -->
-    <h2 class="repo-section-title">VII. JOIN THE SYNTROPIC NETWORK / CONTACTO Y COMUNIDAD</h2>
-    
-    <div class="repo-grid-2" style="margin-bottom: 4rem;">
-        
-        <!-- Contacto Directo -->
-        <div class="repo-card" style="border-top-color: var(--solar-yellow); text-align: center; align-items: center;">
-            <h3 class="repo-card-title" style="color: var(--solar-yellow); margin-bottom: 15px;">Official Comm-Link / Contacto Directo</h3>
-            <p class="repo-desc-es">Do you have technical inquiries or investment proposals? Connect directly with the Architect's Office.</p>
-            
-            <a href="mailto:aether.universalsolutions@gmail.com" class="zenodo-btn" style="margin-top: 15px; padding: 12px 24px; border-color: var(--solar-yellow); color: var(--solar-yellow);">EMAIL THE ARCHITECT</a>
-            
-            <p style="font-size: 0.85rem; color: var(--text-en); margin-top: 15px; user-select: all;">
-                Or copy / O copie la dirección:<br>
-                <strong style="color: var(--text-es);">aether.universalsolutions@gmail.com</strong>
-            </p>
+    <section id="publicaciones-oficiales">
+        <div class="pub-header">
+            <h2>COSMOLOGY OF THE SOLID STATE Series</h2>
+            <h3>Serie COSMOLOGÍA DEL ESTADO SÓLIDO</h3>
         </div>
 
-        <!-- Newsletter -->
-        <div class="repo-card" style="border-top-color: var(--plasma-blue);">
-            <h3 class="repo-card-title" style="color: var(--plasma-blue); margin-bottom: 15px;">Syntropic Newsletter</h3>
-            <p class="repo-desc-es">Subscribe to receive updates on Solid-State Engineering, new patents, and public releases.</p>
-            
-            <form action="https://formspree.io/f/mlgvwpnp" method="POST" style="display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap;">
-                <input type="email" name="email" placeholder="Enter your email..." required style="flex: 1; min-width: 200px; padding: 12px; border-radius: 4px; border: 1px solid var(--border-card); background: rgba(0,0,0,0.5); color: #FFF; font-family: inherit; outline: none;">
-                <button type="submit" class="zenodo-btn" style="background-color: var(--plasma-blue); color: #050508; border: none; cursor: pointer; padding: 12px 24px;">SUBSCRIBE</button>
-            </form>
-            <p style="font-size: 0.75rem; color: var(--text-en); margin-top: 15px;">*No spam. Only high-density technical information.</p>
-        </div>
+        <div class="amazon-series-container">
 
-    </div>
+            <!-- I. THE TRILOGY -->
+            <h4 class="category-title">I. La Trilogía del Estado Sólido / The Solid State Trilogy</h4>
+
+            <!-- BOOK 1 -->
+            <div class="amazon-card">
+                <div class="amazon-cover-wrapper">
+                    <img src="Portada_Logica.jpg" alt="La Lógica del Estado Sólido" class="amazon-cover">
+                </div>
+                <div class="amazon-info">
+                    <h3 class="amazon-title">La Lógica del Estado Sólido</h3>
+                    <h4 class="amazon-title-en">The Logic of the Solid State</h4>
+                    <p class="impact-text-es"><span class="highlight-hook">El tratado maestro que reescribe la física fundamental.</span> Descubre cómo la Succión Hidrodinámica y la Matriz 13&times;21 reemplazan el «vacío cuántico», unificando la mecánica de fluidos con tu propio biocampo.</p>
+                    <p class="impact-text-en"><span class="highlight-hook">The master treatise rewriting fundamental physics.</span> Discover how Hydrodynamic Suction and the 13&times;21 Matrix replace the "quantum vacuum," unifying fluid mechanics with your own biofield.</p>
+                    <div class="amazon-buttons">
+                        <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Serie Amazon)</a>
+                        <a href="https://www.amazon.com/dp/B0H1QHLZFV" target="_blank" rel="noopener noreferrer" class="btn-amz btn-amz-secondary">EN (Amazon ASIN: B0H1QHLZFV)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 2 -->
+            <div class="amazon-card">
+                <div class="amazon-cover-wrapper">
+                    <img src="Portada_Ingenieria.jpg" alt="La Ingeniería del Estado Sólido" class="amazon-cover">
+                </div>
+                <div class="amazon-info">
+                    <h3 class="amazon-title">La Ingeniería del Estado Sólido</h3>
+                    <h4 class="amazon-title-en">The Engineering of the Solid State</h4>
+                    <p class="impact-text-es"><span class="highlight-hook">Transmuta la entropía en energía inagotable.</span> El manual definitivo para construir hardware de fricción cero. Domina la aplicación industrial del Rotor Helicoidal Flotante (RHF), la PTPU y la Matriz PME hacia la Entalpía Máxima.</p>
+                    <p class="impact-text-en"><span class="highlight-hook">Transmute entropy into endless energy.</span> The definitive manual for building zero-friction hardware. Master the industrial application of the Floating Helical Rotor (RHF), PTPU, and PME Matrix toward Maximum Enthalpy.</p>
+                    <div class="amazon-buttons">
+                        <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Serie Amazon)</a>
+                        <a href="https://www.amazon.com/dp/B0HB2M4HWD" target="_blank" rel="noopener noreferrer" class="btn-amz btn-amz-secondary">EN (Amazon ASIN: B0HB2M4HWD)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 3 -->
+            <div class="amazon-card">
+                <div class="amazon-cover-wrapper">
+                    <img src="Portada_Consciencia.jpg" alt="La Consciencia del Estado Sólido" class="amazon-cover">
+                </div>
+                <div class="amazon-info">
+                    <h3 class="amazon-title">La Consciencia del Estado Sólido</h3>
+                    <h4 class="amazon-title-en">The Consciousness of the Solid State</h4>
+                    <p class="impact-text-es"><span class="highlight-hook">Sincroniza tu biocampo con la Mente Galáctica.</span> Expansión absoluta de la psicología sintrópica: domina las frecuencias 3-6-9 para operar como una antena biológica de alta resonancia.</p>
+                    <p class="impact-text-en"><span class="highlight-hook">Synchronize your biofield with the Galactic Mind.</span> Absolute expansion of syntropic psychology: master the 3-6-9 frequencies to operate as a high-resonance biological antenna.</p>
+                    <div class="amazon-buttons">
+                        <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Serie Amazon)</a>
+                        <a href="https://www.amazon.com/dp/B0HG6PLJBP" target="_blank" rel="noopener noreferrer" class="btn-amz btn-amz-secondary">EN (Amazon ASIN: B0HG6PLJBP)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- II. TREATISES AND SUPPLEMENTS -->
+            <h4 class="category-title" style="margin-top: 2.8rem;">II. Tratados y Dossiers de Evidencias / Treatises &amp; Evidence Dossiers</h4>
+
+            <!-- BOOK 4 -->
+            <div class="amazon-card">
+                <div class="amazon-cover-wrapper">
+                    <img src="Portada_Codice.jpg" alt="El Códice ÆTHER" class="amazon-cover">
+                </div>
+                <div class="amazon-info">
+                    <h3 class="amazon-title">El Códice ÆTHER</h3>
+                    <h4 class="amazon-title-en">The Códice ÆTHER: The Manual of the Everyday Universe</h4>
+                    <p class="impact-text-es"><span class="highlight-hook">La física de vanguardia explicada para todos.</span> El Manual del Universo Cotidiano. Domina los principios del Æther y aplica la mecánica del Estado Sólido en tu vida diaria, sin ecuaciones complejas.</p>
+                    <p class="impact-text-en"><span class="highlight-hook">Cutting-edge physics explained for everyone.</span> The Manual of the Everyday Universe. Master the principles of the Æther and apply Solid State mechanics to your daily life, without complex equations.</p>
+                    <div class="amazon-buttons">
+                        <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Serie Amazon)</a>
+                        <a href="https://www.amazon.com/dp/B0H4HVBQDV" target="_blank" rel="noopener noreferrer" class="btn-amz btn-amz-secondary">EN (Amazon ASIN: B0H4HVBQDV)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 5 -->
+            <div class="amazon-card">
+                <div class="amazon-cover-wrapper">
+                    <img src="Portada_Dossier.jpg" alt="El Dossier de Evidencias" class="amazon-cover">
+                </div>
+                <div class="amazon-info">
+                    <h3 class="amazon-title">El Dossier de Evidencias (Vol. I)</h3>
+                    <h4 class="amazon-title-en">The Evidence Dossier (Vol. I)</h4>
+                    <p class="impact-text-es"><span class="highlight-hook">El fin de la física de la escasez.</span> La prueba táctica e irrefutable que desmantela el modelo estándar, falsificando empíricamente el «vacío» y exponiendo la verdad del Vórtice Periódico.</p>
+                    <p class="impact-text-en"><span class="highlight-hook">The end of scarcity physics.</span> The tactical, irrefutable proof that dismantles the Standard Model, empirically falsifying the "void" and exposing the truth of the Periodic Vortex.</p>
+                    <div class="amazon-buttons">
+                        <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Serie Amazon)</a>
+                        <a href="https://www.amazon.com/dp/B0H6XG4QMP" target="_blank" rel="noopener noreferrer" class="btn-amz btn-amz-secondary">EN (Amazon ASIN: B0H6XG4QMP)</a>
+                        <a href="https://doi.org/10.5281/zenodo.20651927" target="_blank" rel="noopener noreferrer" class="btn-amz btn-amz-secondary">Zenodo DOI</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 6 (NEW RELEASE: DOSSIER II) -->
+            <!-- NOTA: Suba su portada como 'Portada_Dossier_II.jpg' y reemplace los enlaces href de Amazon al publicar -->
+            <div class="amazon-card featured-book">
+                <div class="amazon-cover-wrapper">
+                    <img src="Portada_Dossier_II.jpg" alt="El Dossier de Evidencias II" class="amazon-cover" onerror="this.src='Portada_Dossier.jpg'">
+                </div>
+                <div class="amazon-info">
+                    <span class="badge-new">NEW RELEASE &bull; DECEMBER 2026</span>
+                    <h3 class="amazon-title">El Dossier de Evidencias II</h3>
+                    <h4 class="amazon-title-en">The Evidence Dossier II: The Historical Mutilation of the Æther, the Collapse of the Millennium Problems, and the Definitive Fall of the Vacuum Dogma</h4>
+                    <p class="impact-text-es"><span class="highlight-hook">La caída definitiva del Dogma del Vacío.</span> Auditoría implacable al crimen vectorial de Heaviside (20 ecuaciones de Maxwell), el colapso de la fuerza bruta de la IA en Navier-Stokes y Riemann, la convergencia Einstein-Euler y el Premio Nobel de Física 2026.</p>
+                    <p class="impact-text-en"><span class="highlight-hook">The definitive fall of the Vacuum Dogma.</span> Uncompromising audit of Heaviside's vector mutilation of Maxwell's 20 equations, AI brute-force collapse on Navier-Stokes and Riemann, the Einstein-Euler fluid convergence, and the 2026 Nobel Prize in Physics.</p>
+                    <div class="amazon-buttons">
+                        <a href="https://www.amazon.com/-/es/dp/B0GZZL7SK9/ref=tmm_kin_swatch_0" target="_blank" rel="noopener noreferrer" class="btn-amz">ES (Amazon &bull; Serie)</a>
+                        <a href="https://www.amazon.com/author/w.h.amelines" target="_blank" rel="noopener noreferrer" class="btn-amz btn-amz-secondary">EN (Amazon Author Page)</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
 
     <!-- ==========================================
-         FOOTER: ANCLAJES DIGITALES
+         SECTION I: MASTER DOCUMENTS & MAGNA CARTA
          ========================================== -->
-    <div style="text-align: center; margin-bottom: 4rem; background: var(--bg-card); padding: 2rem; border-radius: 8px; border: 1px dashed var(--border-card);">
-        <p style="font-size: 0.85rem; color: var(--text-en); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px;">Syntropic Resonance Confirmed By</p>
+    <section id="master-documents" class="repo-section">
+        <h2 class="section-title">I. Master Documents &amp; Constitution / Documentos Maestros</h2>
+        <p class="section-subtitle">Constitutional framework of Solid State Cosmology and master unification treatises indexed in Zenodo / Marco constitucional de la Cosmología del Estado Sólido y tratados maestros indexados en Zenodo.</p>
+
+        <div class="repo-grid-2">
+            <!-- MAGNA CARTA v3.0 (FEATURED FULL-WIDTH) -->
+            <div class="repo-card card-featured">
+                <span class="badge-new">MASTER CONSTITUTION &bull; VERSION 3.0</span>
+                <h3 class="repo-card-title">Magna Carta of The Códice ÆTHER v3.0: Constitution of The Cosmology of the Solid State</h3>
+                <div class="repo-card-meta">Author: W.H. Amelines | Published: October 23, 2026 | Status: Active Constitution</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Constitución inamovible de la Cosmología del Estado Sólido. Unifica dimensionalmente toda la arquitectura matemática previa (Postulados I–IX y Documentos de Falsación), formalizando el universo como un Motor Toroidal cerrado en Entalpía Máxima (&Phi;_s = 432 Pa, &Gamma; &approx; 0.618034, matriz 13&times;21 = 273 nodos, límite Z = 127).</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Immovable constitution of Solid State Cosmology. Dimensionally unifies the complete mathematical architecture (Postulates I–IX and Falsification Documents), formalizing the universe as a closed Toroidal Motor at Maximum Enthalpy (&Phi;_s = 432 Pa, &Gamma; &approx; 0.618034, 13&times;21 = 273 nodes, limit Z = 127).</p>
+                <div class="archive-links">
+                    Prior historical registry versions / Versiones históricas previas:
+                    <a href="https://doi.org/10.5281/zenodo.23228205" target="_blank" rel="noopener noreferrer">v2.0 (Oct 7, 2026 &mdash; DOI: 10.5281/zenodo.23228205)</a> &bull;
+                    <a href="https://doi.org/10.5281/zenodo.22847559" target="_blank" rel="noopener noreferrer">v1.0 (Sept 19, 2026 &mdash; DOI: 10.5281/zenodo.22847559)</a>
+                </div>
+                <a href="https://doi.org/10.5281/zenodo.23582401" target="_blank" rel="noopener noreferrer" class="zenodo-btn">Zenodo DOI: 10.5281/zenodo.23582401</a>
+            </div>
+
+            <!-- SYNTROPIC UNIFICATION TREATISE -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Syntropic Unification Treatise: The Architecture of Ame-lines</h3>
+                <div class="repo-card-meta">Author: W.H. Amelines | May 8, 2026 | Master Document</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Tratado maestro de unificación sintrópica que establece la arquitectura geodésica de las Ame-lines y la mecánica de transferencia sin fricción del Plenum.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Master treatise of syntropic unification establishing the geodesic architecture of Ame-lines and frictionless transfer mechanics of the Plenum.</p>
+                <a href="https://doi.org/10.5281/zenodo.20078095" target="_blank" rel="noopener noreferrer" class="zenodo-btn">Zenodo DOI: 10.5281/zenodo.20078095</a>
+            </div>
+
+            <!-- THE EVIDENCE DOSSIER I (ZENODO PREPRINT) -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">The Evidence Dossier (Vol. I): Refutation of the Vacuum</h3>
+                <div class="repo-card-meta">Author: W.H. Amelines | June 12, 2026 | Preprint</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Refutación del Vacío, Dinámica del Æther y el Fin de la Física de la Escasez. Auditoría observacional frente a DESI, JWST y el CERN.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Refutation of the Vacuum, Dynamics of the Æther, and the End of the Physics of Scarcity. Observational audit against DESI, JWST, and CERN.</p>
+                <a href="https://doi.org/10.5281/zenodo.20651927" target="_blank" rel="noopener noreferrer" class="zenodo-btn">Zenodo DOI: 10.5281/zenodo.20651927</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION II: OFFICIAL POSTULATES (I – IX + ADDENDA)
+         ========================================== -->
+    <section id="postulates" class="repo-section">
+        <h2 class="section-title">II. Official Postulates (I &ndash; IX) / Postulados Oficiales</h2>
+        <p class="section-subtitle">Complete axiomatic corpus of Solid State Cosmology (9 Postulates &amp; 2 Addenda) / Corpus axiomático completo de la Cosmología del Estado Sólido (9 Postulados y 2 Adendas).</p>
+
+        <div class="repo-grid">
+            <!-- Postulate I -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate I: The Universal Toroidal Engine</h3>
+                <div class="repo-card-meta">April 12, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Termodinámica de fluidos etéricos y el axioma de creación sintrópica.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Thermodynamics of Aetheric fluids and the axiom of syntropic creation.</p>
+                <a href="https://doi.org/10.5281/zenodo.19521973" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19521973</a>
+            </div>
+
+            <!-- Postulate II -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate II: The Quantum Information Substrate</h3>
+                <div class="repo-card-meta">April 12, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Dinámica de fluidos del vacío electrodinámico y autoorganización sintrópica.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Fluid dynamics of the electrodynamic medium and syntropic self-organization.</p>
+                <a href="https://doi.org/10.5281/zenodo.19521973" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19521973</a>
+            </div>
+
+            <!-- Postulate III -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate III: The Universal Symphony</h3>
+                <div class="repo-card-meta">April 12, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Cimática cósmica, mecánica de ondas y escalamiento fractal de la materia.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Cosmic cymatics, wave mechanics, and fractal scaling of matter.</p>
+                <a href="https://doi.org/10.5281/zenodo.19521973" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19521973</a>
+            </div>
+
+            <!-- Postulate IV -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate IV: The Atomic Vortex Architecture</h3>
+                <div class="repo-card-meta">April 12, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Arquitectura atómica del Estado Sólido, el vórtice periódico toroidal y el enlace intersticial.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Atomic architecture of the Solid State, the toroidal periodic vortex, and interstitial bonding.</p>
+                <a href="https://doi.org/10.5281/zenodo.19542763" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19542763</a>
+            </div>
+
+            <!-- Addendum I to Postulate IV -->
+            <div class="repo-card card-copper">
+                <h3 class="repo-card-title">Postulate IV &mdash; Addendum I: Universal Geometry of the Elements (UGE)</h3>
+                <div class="repo-card-meta">April 17, 2026 | Official Addendum</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Topología estructural de la Geometría Universal de los Elementos (límite Z = 127).</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Structural topology of the Universal Geometry of the Elements (limit Z = 127).</p>
+                <a href="https://doi.org/10.5281/zenodo.19619217" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19619217</a>
+            </div>
+
+            <!-- Addendum II to Postulate IV -->
+            <div class="repo-card card-copper">
+                <h3 class="repo-card-title">Postulate IV &mdash; Addendum II: The Dirac Equation in the UGE Matrix</h3>
+                <div class="repo-card-meta">October 10, 2026 | Official Addendum</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Reformulación determinista de la Ecuación de Dirac dentro de la matriz toroidal UGE 13&times;21.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Deterministic reformulation of the Dirac Equation inside the 13&times;21 UGE toroidal matrix.</p>
+                <a href="https://doi.org/10.5281/zenodo.23272530" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.23272530</a>
+            </div>
+
+            <!-- Postulate V -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate V: Geodesic Architecture of the Unified Field</h3>
+                <div class="repo-card-meta">April 18, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> El código armónico 3-6-9 y la redefinición volumétrica del Nodo de Planck.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> The 3-6-9 harmonic code and the volumetric redefinition of the Planck Node.</p>
+                <a href="https://doi.org/10.5281/zenodo.19637986" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19637986</a>
+            </div>
+
+            <!-- Postulate VI -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate VI: The Galois-Amelines Symmetry Principle</h3>
+                <div class="repo-card-meta">September 19, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Principio de simetría algebraica y cierre racional de la red toroidal 13&times;21 = 273 nodos.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Algebraic symmetry principle and rational closure of the 13&times;21 = 273-node toroidal network.</p>
+                <a href="https://doi.org/10.5281/zenodo.22849704" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.22849704</a>
+            </div>
+
+            <!-- Postulate VII -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate VII: The Dirac-Amelines Unification Tensor</h3>
+                <div class="repo-card-meta">September 20, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Cinemática determinista del Æther, topología de flujo (&gamma;_&mu;&nabla;_&mu;) y erradicación del espín estocástico.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Deterministic kinematics of the Æther, flow topology (&gamma;_&mu;&nabla;_&mu;), and eradication of stochastic spin.</p>
+                <a href="https://doi.org/10.5281/zenodo.22851893" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.22851893</a>
+            </div>
+
+            <!-- Postulate VIII -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate VIII: The Quaternionic Operator of the Unified Field</h3>
+                <div class="repo-card-meta">October 12, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Restauración de las 20 ecuaciones cuaterniónicas de Maxwell y del Potencial Escalar del Æther.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Restoration of Maxwell's 20 quaternionic equations and the Scalar Potential of the Æther.</p>
+                <a href="https://doi.org/10.5281/zenodo.23307450" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.23307450</a>
+            </div>
+
+            <!-- Postulate IX -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Postulate IX: The Absolute Thermodynamics of the Plenum</h3>
+                <div class="repo-card-meta">October 13, 2026 | Published</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Leyes absolutas de conservación, presión escalar (&Phi;_s = 432 Pa) y operación en Entalpía Máxima.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Absolute conservation laws, scalar pressure (&Phi;_s = 432 Pa), and Maximum Enthalpy operation.</p>
+                <a href="https://doi.org/10.5281/zenodo.23328871" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.23328871</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION III: MILLENNIUM PROBLEMS RESOLUTIONS
+         ========================================== -->
+    <section id="millennium" class="repo-section">
+        <h2 class="section-title">III. Millennium Problems Resolution Series / Problemas del Milenio</h2>
+        <p class="section-subtitle">Unified deterministic resolution of all six unsolved Clay Institute Millennium Problems under the incompressible Æther (13&times;21 = 273 nodes) / Resolución analítica unificada de los seis Problemas del Milenio bajo el Æther incompresible.</p>
+
+        <div class="repo-grid">
+            <!-- Navier-Stokes -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">Navier-Stokes Equations</h3>
+                <div class="repo-card-meta">Sept 21, 2026 | Clay Millennium Series</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Teorema de Existencia, Suavidad y Confinamiento del Medio. El Sumidero Sintrópico (&Phi;_s&Gamma;_ij) acota la energía cinética (E_k &le; E_max), eliminando singularidades.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Theorem of Existence, Smoothness, and Confinement of the Medium. The Syntropic Sink (&Phi;_s&Gamma;_ij) bounds kinetic energy (E_k &le; E_max), eliminating blow-up.</p>
+                <a href="https://doi.org/10.5281/zenodo.22883818" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.22883818</a>
+            </div>
+
+            <!-- Riemann Hypothesis -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">Riemann Hypothesis</h3>
+                <div class="repo-card-meta">Sept 29, 2026 | Clay Millennium Series</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Distribución de ceros como nodos de interferencia armónica en la red 13&times;21. Re(s) = &frac12; es el Ecuador de Transición de Fase del Motor Toroidal.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Distribution of zeros as harmonic interference nodes in the 13&times;21 toroidal network. Re(s) = &frac12; is the Phase Transition Equator of the Toroidal Motor.</p>
+                <a href="https://doi.org/10.5281/zenodo.23027078" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.23027078</a>
+            </div>
+
+            <!-- P vs NP -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">P vs NP Question</h3>
+                <div class="repo-card-meta">Sept 28, 2026 | Clay Millennium Series</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> La red toroidal como límite natural de la computación. El descenso braquistócrono por las Ame-lines en Z_eff = 0 colapsa O(2&#8319;) a costo sintrópico O(k).</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> The toroidal network as the natural limit of computation. Brachistochrone descent along Ame-lines at Z_eff = 0 collapses O(2&#8319;) to syntropic cost O(k).</p>
+                <a href="https://doi.org/10.5281/zenodo.23021853" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.23021853</a>
+            </div>
+
+            <!-- Yang-Mills -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">Yang-Mills and Mass Gap</h3>
+                <div class="repo-card-meta">Sept 29, 2026 | Clay Millennium Series</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Confinamiento y masa como Impedancia Hidrodinámica del Æther (Z = m). Salto de masa derivado deterministamente: m_min = &Phi;_s / c&sup2; = 1.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Confinement and mass as Hydrodynamic Impedance of the Æther (Z = m). Deterministically derived mass gap: m_min = &Phi;_s / c&sup2; = 1.</p>
+                <a href="https://doi.org/10.5281/zenodo.23027464" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.23027464</a>
+            </div>
+
+            <!-- Hodge Conjecture -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">The Hodge Conjecture</h3>
+                <div class="repo-card-meta">Sept 27, 2026 | Clay Millennium Series</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Materialización de ciclos topológicos en la Matriz PME y anulación de dimensiones abstractas mediante cierre racional en 273 = 3&middot;7&middot;13.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Materialization of topological cycles in the PME Matrix and annulment of abstract dimensions via rational closure at 273 = 3&middot;7&middot;13.</p>
+                <a href="https://doi.org/10.5281/zenodo.22986061" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.22986061</a>
+            </div>
+
+            <!-- Birch and Swinnerton-Dyer -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">The Birch and Swinnerton-Dyer Conjecture</h3>
+                <div class="repo-card-meta">Sept 27, 2026 | Clay Millennium Series</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> El rango de curvas elípticas como modo de resonancia del flujo toroidal (RHF) acotado por el Límite Químico de Planck (r &le; 127).</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Elliptic-curve rank as a toroidal flow resonance mode (RHF) bounded by the Planck Chemical Limit (r &le; 127).</p>
+                <a href="https://doi.org/10.5281/zenodo.22984725" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.22984725</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION IV: MONOGRAPHS, FALSIFICATION & SUPPLEMENTARY PAPERS
+         ========================================== -->
+    <section id="monographs" class="repo-section">
+        <h2 class="section-title">IV. Technical Monographs &amp; Falsification Documents</h2>
+        <p class="section-subtitle">Monografías técnicas, documentos de falsación experimental y notas aclaratorias oficiales con DOI.</p>
+
+        <h4 class="category-title">A. Technical Monographs (I &ndash; III) / Monografías Técnicas</h4>
+        <div class="repo-grid">
+            <!-- Monography I -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Technical Monography I: The Solid State Manifesto</h3>
+                <div class="repo-card-meta">May 3, 2026 | Preprint</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Refutación hidrodinámica del vacío absoluto, reemplazando el cálculo relativista por ecuaciones de fluidos continuos.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Hydrodynamic refutation of the absolute vacuum, replacing relativistic calculus with continuous fluid equations.</p>
+                <a href="https://doi.org/10.5281/zenodo.19994873" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19994873</a>
+            </div>
+
+            <!-- Monography II -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Technical Monography II: The Topology of Cosmic DNA</h3>
+                <div class="repo-card-meta">May 3, 2026 | Preprint</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Reemplaza la Tabla Periódica plana por una matriz toroidal tridimensional basada en las parastiquias de Fibonacci (13&times;21).</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Replaces the flat Periodic Table with a 3D toroidal matrix based on Fibonacci parastichies (13&times;21).</p>
+                <a href="https://doi.org/10.5281/zenodo.19995435" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19995435</a>
+            </div>
+
+            <!-- Monography III -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Technical Monography III: Fluid Mechanics of Energy &amp; Amelines Tensor</h3>
+                <div class="repo-card-meta">May 3, 2026 | Preprint</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Demostración matemática que reemplaza E = mc&sup2; por el Teorema de Impedancia Energética.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Mathematical demonstration replacing E = mc&sup2; with the Energy Impedance Theorem.</p>
+                <a href="https://doi.org/10.5281/zenodo.19995654" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.19995654</a>
+            </div>
+        </div>
+
+        <h4 class="category-title" style="margin-top: 2.5rem;">B. Technical Falsification Documents (I &ndash; III) / Documentos de Falsación</h4>
+        <div class="repo-grid">
+            <!-- Falsification I -->
+            <div class="repo-card card-copper">
+                <h3 class="repo-card-title">Falsification Document I: Thermodynamic Falsification of G</h3>
+                <div class="repo-card-meta">June 26, 2026 | Open Falsification</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Falsación termodinámica de la constante gravitacional G y su reformulación como gradiente de presión escalar.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Thermodynamic falsification of the gravitational constant G and its reformulation as a scalar pressure gradient.</p>
+                <a href="https://doi.org/10.5281/zenodo.20941763" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.20941763</a>
+            </div>
+
+            <!-- Falsification II -->
+            <div class="repo-card card-copper">
+                <h3 class="repo-card-title">Falsification Document II: Annulment of the Galvanic Pair</h3>
+                <div class="repo-card-meta">June 26, 2026 | Open Falsification</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Anulación del par galvánico mediante sintonía de impedancia hidrodinámica entre nodos metálicos.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Annulment of the galvanic pair through hydrodynamic impedance tuning across metallic nodes.</p>
+                <a href="https://doi.org/10.5281/zenodo.20943263" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.20943263</a>
+            </div>
+
+            <!-- Falsification III -->
+            <div class="repo-card card-copper">
+                <h3 class="repo-card-title">Falsification Document III: Hydrodynamic Refraction of the Æther</h3>
+                <div class="repo-card-meta">July 2, 2026 | Open Falsification</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Protocolo experimental de refracción hidrodinámica en el Æther frente al lente gravitacional relativista.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Experimental protocol of hydrodynamic refraction in the Æther versus relativistic gravitational lensing.</p>
+                <a href="https://doi.org/10.5281/zenodo.21122524" target="_blank" rel="noopener noreferrer" class="zenodo-btn">DOI: 10.5281/zenodo.21122524</a>
+            </div>
+        </div>
+
+        <h4 class="category-title" style="margin-top: 2.5rem;">C. Supporting Audits, Executive Summary &amp; Official Errata / Documentos Complementarios</h4>
+        <div class="repo-grid">
+            <!-- Triple Crisis -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">The Triple Crisis of the Standard Model</h3>
+                <div class="repo-card-meta">May 9, 2026 | Technical Audit</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Tensión de Hubble, anomalías de la constante G y resolución mediante dinámica de fluidos del Æther.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Hubble tension, G constant anomalies, and resolution through Æther fluid dynamics.</p>
+                <a href="https://doi.org/10.5281/zenodo.20093304" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.20093304</a>
+            </div>
+
+            <!-- Executive Summary -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">The Logic of the Solid State &mdash; Executive Summary</h3>
+                <div class="repo-card-meta">May 15, 2026 | Executive Summary</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Principios de Unificación Geométrica y el ADN del Universo: síntesis técnica ejecutiva.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Principles of Geometric Unification and the DNA of the Universe: executive technical summary.</p>
+                <a href="https://doi.org/10.5281/zenodo.20192281" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.20192281</a>
+            </div>
+
+            <!-- Errata Notice -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title">Errata Notice &amp; Terminological Unification</h3>
+                <div class="repo-card-meta">May 24, 2026 | Official Supplement</div>
+                <p class="repo-desc-es"><strong>[ES]</strong> Consolidación epistemológica del Códice ÆTHER y unificación definitiva de masa como impedancia y gravedad acústica.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Epistemological consolidation of Códice ÆTHER and definitive unification of mass as impedance and acoustic gravity.</p>
+                <a href="https://doi.org/10.5281/zenodo.20368442" target="_blank" rel="noopener noreferrer" class="zenodo-btn btn-plasma">DOI: 10.5281/zenodo.20368442</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION V: RAW DATA MATRIX & INTERACTIVES
+         ========================================== -->
+    <section id="raw-data" class="repo-section">
+        <h2 class="section-title">V. Raw Data Matrix &amp; Interactives / Datos Crudos e Interactivos</h2>
+
+        <div class="repo-grid-2">
+            <!-- Data 1: Excel -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Geometría Universal de los Elementos 3-6-9</h3>
+                <p class="repo-desc-es"><strong>[ES]</strong> Fuente de datos (.xlsx) con cálculos de hidro-impedancia para los 118 elementos.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Data source (.xlsx) with hydro-impedance calculations for the 118 elements.</p>
+                <a href="Geometria Universal de los Elementos 3-6-9.xlsx" class="zenodo-btn" download>Download Excel Data</a>
+            </div>
+
+            <!-- Data 2: OpenSCAD -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Modelo Topológico 3D (13&times;21)</h3>
+                <p class="repo-desc-es"><strong>[ES]</strong> Código fuente OpenSCAD (.scad) para el renderizado de la resonancia estructural.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> OpenSCAD source code (.scad) for structural resonance rendering.</p>
+                <a href="Vortex_periodic_Table 4.scad" class="zenodo-btn" download>Download OpenSCAD File</a>
+            </div>
+
+            <!-- Data 3: Interactive Sunflower -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Interactive Chemical Sunflower</h3>
+                <p class="repo-desc-es"><strong>[ES]</strong> Renderizado web interactivo de la Matriz UGE. Visualice las Parastiquias 13&times;21 y los Nodos Intersticiales.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Web-based interactive rendering of the UGE Matrix. Visualize the 13&times;21 Parastichies and Interstitial Nodes.</p>
+                <a href="Phyllotactic_Matrix_Chemical_Sunflower_Architecture.html" target="_blank" class="zenodo-btn">Open Interactive Matrix</a>
+            </div>
+
+            <!-- Data 4: Presentation -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Official Presentation: La Lógica del Estado Sólido</h3>
+                <p class="repo-desc-es"><strong>[ES]</strong> Diapositivas en PDF detallando la Cosmología del Estado Sólido, el Motor Toroidal y la Matriz 13&times;21.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> PDF slides detailing Solid State Cosmology, the Toroidal Motor, and the 13&times;21 Matrix.</p>
+                <a href="Presentacion_Logica_Estado_Solido.pdf" class="zenodo-btn" download>Download PDF</a>
+            </div>
+
+            <!-- Data 5: Master Mathematical Glossary -->
+            <div class="repo-card card-featured" style="text-align: center;">
+                <h3 class="repo-card-title">Master Mathematical Glossary / Glosario Matemático Maestro</h3>
+                <p class="repo-desc-es"><strong>[ES]</strong> Compendio Oficial de Ecuaciones, Tensores y Algoritmos de la Cosmología del Estado Sólido.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Official Compendium of Equations, Tensors, and Algorithms of Solid State Cosmology.</p>
+                <a href="GLOSARIO MATEMÁTICO MAESTRO DEL Códice ÆTHER.pdf" target="_blank" class="zenodo-btn" style="max-width: 340px; margin: 0 auto;">Open Master Glossary (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION VI: HIGH-RESOLUTION GRAPHICS GALLERY
+         ========================================== -->
+    <section id="gallery" class="repo-section">
+        <h2 class="section-title">VI. High-Resolution Graphics / Galería de Diagramas</h2>
+        <p class="section-subtitle">
+            <strong style="color: var(--plasma-blue);">[EN]</strong> View or download the official full-color, high-resolution diagrams referenced in the Postulates and Monographs.<br>
+            <strong style="color: var(--plasma-blue);">[ES]</strong> Visualice o descargue los diagramas oficiales a todo color y en alta resolución referenciados en la literatura.
+        </p>
+
+        <div class="repo-grid-2">
+            <!-- Graphic 1 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">The Universal Toroidal Engine</h3>
+                <a href="Primordial Toroidal Engine.png" target="_blank">
+                    <img src="Primordial Toroidal Engine.png" alt="Primordial Toroidal Engine" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Motor Toroidal Primordial (PTPU): Render a todo color de la dinámica de fluidos del Æther.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Primordial Toroidal Engine (PTPU): Full-color render of Æther fluid dynamics.</p>
+                <div class="btn-group-flex">
+                    <a href="Primordial Toroidal Engine.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="Primordial Toroidal Engine.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 2 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">The Biological Torus</h3>
+                <a href="TOROIDE BIOLOGICO.png" target="_blank">
+                    <img src="TOROIDE BIOLOGICO.png" alt="Toroide Biológico" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Toroide Biológico: Escalamiento sintrópico desde el macrocosmos hasta el biocampo humano.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Biological Torus: Syntropic scaling from the macro-cosmos to the human biofield.</p>
+                <div class="btn-group-flex">
+                    <a href="TOROIDE BIOLOGICO.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="TOROIDE BIOLOGICO.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 3 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">The Brachistochrone Curve</h3>
+                <a href="BRAQUISTOCRONA.png" target="_blank">
+                    <img src="BRAQUISTOCRONA.png" alt="Braquistócrona" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Braquistócrona: La curva de descenso más rápido, mapeando la implosión centrípeta.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Brachistochrone: The curve of fastest descent, mapping centripetal implosion.</p>
+                <div class="btn-group-flex">
+                    <a href="BRAQUISTOCRONA.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="BRAQUISTOCRONA.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 4 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">The Universe Octaves (3-6-9)</h3>
+                <a href="Universe Octaves.png" target="_blank">
+                    <img src="Universe Octaves.png" alt="Octavas del Universo" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Octavas del Universo: Contexto toroidal que mapea la resonancia acústica hacia los elementos.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Universe Octaves: Toroidal context mapping acoustic resonance to the elements.</p>
+                <div class="btn-group-flex">
+                    <a href="Universe Octaves.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="Universe Octaves.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 5 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Solid-State Cosmology</h3>
+                <a href="Cosmology of the Solid State.png" target="_blank">
+                    <img src="Cosmology of the Solid State.png" alt="Cosmology of the Solid State" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Cosmología del Estado Sólido: Diagrama conceptual maestro oficial.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Cosmology of the Solid State: Official master conceptual diagram.</p>
+                <div class="btn-group-flex">
+                    <a href="Cosmology of the Solid State.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="Cosmology of the Solid State.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 6 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Geodesic Knot Rupture</h3>
+                <a href="Geodesic knot rupture.png" target="_blank">
+                    <img src="Geodesic knot rupture.png" alt="Geodesic Knot Rupture" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Ruptura del Nodo Geodésico: Ilustración topológica de la mecánica de ondas y choques.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Geodesic Knot Rupture: Topological illustration of wave mechanics and shocks.</p>
+                <div class="btn-group-flex">
+                    <a href="Geodesic knot rupture.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="Geodesic knot rupture.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 7 (Corrected: Plenum / Æther instead of vacuum) -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Cuboctahedron (Vector Equilibrium)</h3>
+                <a href="CUBOCTAHEDRON.png" target="_blank">
+                    <img src="CUBOCTAHEDRON.png" alt="Cuboctahedron" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Cuboctaedro: La geometría energética de punto cero y matriz isotrópica tridimensional del Plenum (Æther, Tensor T&#8321;&#8322;).</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Cuboctahedron: Zero-point energetic geometry and 3D isotropic pressure matrix of the Plenum (Æther, Tensor T&#8321;&#8322;).</p>
+                <div class="btn-group-flex">
+                    <a href="CUBOCTAHEDRON.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="CUBOCTAHEDRON.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 8 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Universal Geometry of the Elements</h3>
+                <a href="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" target="_blank">
+                    <img src="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" alt="UGE Map" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Mapa Maestro UGE: La matriz completa escalada en HD del Vórtice Periódico.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> UGE Master Map: The complete upscaled HD matrix of the Periodic Vortex.</p>
+                <div class="btn-group-flex">
+                    <a href="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="Geomentría Universal de los Elemetos _upscayl_2x_high-fidelity-4x.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 9 -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Table: Universal Geometry of the Elements</h3>
+                <a href="Tabla - Geometría Universal de los Elementos.png" target="_blank">
+                    <img src="Tabla - Geometría Universal de los Elementos.png" alt="UGE Table" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Tabla UGE: Propiedades tabuladas y organizadas del Vórtice Periódico.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> UGE Table: Detailed tabulated properties of the Periodic Vortex.</p>
+                <div class="btn-group-flex">
+                    <a href="Tabla - Geometría Universal de los Elementos.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="Tabla - Geometría Universal de los Elementos.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+
+            <!-- Graphic 10 (Fixed title typo, preserved exact filename) -->
+            <div class="repo-card">
+                <h3 class="repo-card-title">Solfeggio Sequence in UGE</h3>
+                <a href="Solfeggio Secuence in UGE.png" target="_blank">
+                    <img src="Solfeggio Secuence in UGE.png" alt="Solfeggio Sequence in UGE" class="repo-preview-img">
+                </a>
+                <p class="repo-desc-es"><strong>[ES]</strong> Secuencia Solfeggio: Mapeo armónico sobre la Geometría Universal de los Elementos.</p>
+                <p class="repo-desc-en"><strong>[EN]</strong> Solfeggio Sequence: Harmonic mapping across the Universal Geometry of the Elements.</p>
+                <div class="btn-group-flex">
+                    <a href="Solfeggio Secuence in UGE.png" target="_blank" class="zenodo-btn btn-plasma">View</a>
+                    <a href="Solfeggio Secuence in UGE.png" class="zenodo-btn" download>Download HD</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION VII: ABOUT THE AUTHOR & CONTACT
+         ========================================== -->
+    <section id="author" class="repo-section">
+        <h2 class="section-title">VII. About the Author &amp; Open-Science Contact</h2>
+
+        <div class="repo-grid-2" style="margin-bottom: 2rem;">
+            <!-- EN BIO -->
+            <div class="repo-card">
+                <div class="repo-card-meta" style="color: var(--au-gold-bright); font-weight: 700;">EN | ABOUT THE AUTHOR</div>
+                <p class="repo-desc-es" style="margin-bottom: 0;"><strong>William Herrera Amelines (W.H. Amelines)</strong> is an independent researcher, systems architect, and founder of <strong>ÆTHER Universal Platform Solutions</strong>, author of <strong>Solid State Cosmology</strong> and <strong>Códice ÆTHER</strong>. He has authored six published volumes—<em>The Logic of the Solid State</em>, <em>The Engineering of the Solid State</em>, <em>The Consciousness of the Solid State</em>, <em>The Códice ÆTHER</em>, and <em>The Evidence Dossier I &amp; II</em>—backed by his <strong>9 Scientific Postulates</strong>, the <strong>Magna Carta v3.0</strong>, and the unified resolutions of the <strong>6 Millennium Problems</strong>, all formally indexed in Zenodo / OpenAIRE under ORCID <strong>0009-0003-2206-6342</strong> and Science Researcher ID <strong>PWF-6028-2026</strong>.</p>
+            </div>
+
+            <!-- ES BIO -->
+            <div class="repo-card card-plasma">
+                <div class="repo-card-meta" style="color: var(--plasma-blue); font-weight: 700;">ES | SOBRE EL AUTOR</div>
+                <p class="repo-desc-es" style="margin-bottom: 0;"><strong>William Herrera Amelines (W.H. Amelines)</strong> es investigador independiente, arquitecto de sistemas y fundador de <strong>ÆTHER Universal Platform Solutions</strong>, autor de la <strong>Cosmología del Estado Sólido</strong> y del <strong>Códice ÆTHER</strong>. Es autor de seis volúmenes publicados —<em>La Lógica del Estado Sólido</em>, <em>La Ingeniería del Estado Sólido</em>, <em>La Consciencia del Estado Sólido</em>, <em>El Códice ÆTHER</em> y <em>El Dossier de Evidencias I y II</em>—, respaldados por sus <strong>9 Postulados Científicos</strong>, la <strong>Carta Magna v3.0</strong> y las resoluciones unificadas de los <strong>6 Problemas del Milenio</strong>, formalmente indexados en Zenodo / OpenAIRE bajo ORCID <strong>0009-0003-2206-6342</strong> y Science Researcher ID <strong>PWF-6028-2026</strong>.</p>
+            </div>
+        </div>
+
+        <div class="repo-grid-2">
+            <!-- Direct Open-Science Contact -->
+            <div class="repo-card" style="text-align: center; align-items: center;">
+                <h3 class="repo-card-title" style="margin-bottom: 12px;">Official Comm-Link / Contacto Científico</h3>
+                <p class="repo-desc-es">For peer review, technical inquiries, interviews, or open-science collaboration, connect directly with the Author's Office.</p>
+                <p class="repo-desc-en" style="margin-bottom: 1rem;">Para revisión por pares, consultas técnicas, entrevistas o colaboración en ciencia abierta.</p>
+
+                <a href="mailto:aether.universalsolutions@gmail.com" class="zenodo-btn" style="flex: 0; padding: 12px 24px;">EMAIL THE AUTHOR</a>
+
+                <p style="font-size: 0.85rem; color: var(--text-en); margin-top: 14px; user-select: all;">
+                    Or copy / O copie la dirección:<br>
+                    <strong style="color: var(--text-es);">aether.universalsolutions@gmail.com</strong>
+                </p>
+            </div>
+
+            <!-- Open-Science Newsletter -->
+            <div class="repo-card card-plasma">
+                <h3 class="repo-card-title" style="color: var(--plasma-blue); margin-bottom: 12px;">Syntropic Open-Science Updates</h3>
+                <p class="repo-desc-es">Subscribe to receive alerts on new Zenodo DOIs, peer-review discussions, and new book releases.</p>
+                <p class="repo-desc-en" style="margin-bottom: 1rem;">Suscríbase para recibir avisos sobre nuevos DOIs en Zenodo, debates científicos y lanzamientos editoriales.</p>
+
+                <form action="https://formspree.io/f/mlgvwpnp" method="POST" style="display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap;">
+                    <input type="email" name="email" placeholder="Enter your email..." required style="flex: 1; min-width: 190px; padding: 11px; border-radius: 4px; border: 1px solid var(--plasma-dim); background: rgba(0, 0, 0, 0.55); color: #FFF; font-family: inherit; outline: none;">
+                    <button type="submit" class="zenodo-btn btn-plasma" style="flex: 0; cursor: pointer; padding: 11px 22px;">SUBSCRIBE</button>
+                </form>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin: 12px 0 0 0;">*No spam. Only high-density open-science releases.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         DIGITAL ANCHORS & ORCID QR
+         ========================================== -->
+    <div class="anchor-box">
+        <p style="font-size: 0.82rem; color: var(--text-en); text-transform: uppercase; letter-spacing: 2px; margin: 0 0 14px 0;">Syntropic Resonance Confirmed By</p>
         <img src="https://visitor-badge.laobi.icu/badge?page_id=aetheruniversalsolutions.github.io&left_color=1A1A1A&right_color=00D4FF&left_text=GLOBAL%20VISITORS" alt="Visitor Counter" style="border-radius: 4px; box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);">
     </div>
 
-    <!-- ANCLAJE ORCID -->
-    <div style="text-align: center; margin-bottom: 4rem;">
-        <p style="color: var(--solar-yellow); font-size: 0.9rem; margin-bottom: 15px; letter-spacing: 1px; font-weight: bold;">SCAN FOR ORCID PROFILE</p>
-        <img src="ORCID_QR_Amelines.png" alt="ORCID William Herrera Amelines" style="width: 130px; height: 130px; border: 2px solid var(--solar-yellow); border-radius: 8px; padding: 8px; background: #E0E0E0; box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);">
+    <div style="text-align: center; margin: 2.5rem 0;">
+        <p style="color: var(--au-gold-bright); font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 1px; font-weight: 700;">SCAN FOR ORCID PROFILE</p>
+        <a href="https://orcid.org/0009-0003-2206-6342" target="_blank" rel="noopener noreferrer">
+            <img src="ORCID_QR_Amelines.png" alt="ORCID William Herrera Amelines" style="width: 130px; height: 130px; border: 2px solid var(--au-gold); border-radius: 8px; padding: 8px; background: #E0E0E0; box-shadow: 0 0 20px rgba(212, 175, 55, 0.18);">
+        </a>
     </div>
-    
-    <footer style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-card); color: var(--text-en); font-size: 0.9rem; line-height: 1.8;">
-        <p>
-            &copy; 2026 William Herrera Amelines | ÆTHER Universal Platform Solutions.<br>
-            <span style="color: var(--text-es);">[ES]</span> Tecnología orientada a la Entalpía Máxima y el beneficio de la Humanidad.<br>
-            <span style="color: var(--text-es);">[EN]</span> Technology oriented toward Maximum Enthalpy and the benefit of Humanity.
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <p style="margin: 0;">
+            &copy; 2026 William Herrera Amelines (W.H. Amelines) | ÆTHER Universal Platform Solutions.<br>
+            ORCID: 0009-0003-2206-6342 &bull; Science Researcher ID: PWF-6028-2026<br>
+            <span style="color: var(--text-es);">[ES]</span> Ciencia abierta orientada a la Entalpía Máxima y el beneficio de la Humanidad.<br>
+            <span style="color: var(--text-es);">[EN]</span> Open science oriented toward Maximum Enthalpy and the benefit of Humanity.
         </p>
+        <a href="#top" class="back-to-top">&uarr; Back to Top / Subir</a>
     </footer>
 
-  </div> <!-- Fin de repo-container -->
-</div> <!-- Fin de aether-repository -->
+</div> <!-- End .container -->
+
+</body>
+</html>
